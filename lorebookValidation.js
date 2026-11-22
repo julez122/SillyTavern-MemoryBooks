@@ -110,6 +110,7 @@ async function showLorebookRecoveryPopup({
   retryText,
   reason,
 }) {
+  const originMetadata = chat_metadata;
   const hasExistingLorebooks = Array.isArray(world_names) && world_names.length > 0;
   const title = translate(
     "Memory Lorebook Missing",
@@ -159,6 +160,12 @@ async function showLorebookRecoveryPopup({
   });
   markStmbPopup(recoveryPopup);
   const recoveryResult = await recoveryPopup.show();
+  if (chat_metadata !== originMetadata) {
+    return {
+      type: "handled",
+      error: translate("The active chat changed.", "STMemoryBooks_LorebookRecoveryChatChanged"),
+    };
+  }
 
   if (recoveryResult === POPUP_RESULT.CUSTOM1 && allowCreate) {
     const template =

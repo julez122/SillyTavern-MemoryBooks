@@ -2034,7 +2034,7 @@ export async function showTopicalClipPopup(options = {}) {
         return false;
     }
 
-    const requestedLorebookName = String(options.lorebookName || '').trim();
+    const requestedLorebookName = String(options.lorebookName || '');
     const defaultLorebookName = requestedLorebookName && world_names.includes(requestedLorebookName)
         ? requestedLorebookName
         : await getDefaultCompactionLorebookName();

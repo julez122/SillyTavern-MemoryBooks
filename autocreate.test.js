@@ -1,17 +1,23 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { loadExtensionModule, identityTranslate } from './test-support/extension-harness.js';
+import { lorebookNameCollisionKey } from './lorebookNames.js';
 
 async function autoCreateHarness({ created = true, failSave = false } = {}) {
     const metadata = { unrelated: { preserve: true } };
+    const worldNames = [];
     const saved = [];
     const indicators = [new Set(), new Set()];
     const module = await loadExtensionModule('autocreate.js', {
         values: {
             getCurrentChatId: () => 'Test chat', name1: 'User', name2: 'Alex',
-            chat_metadata: metadata, METADATA_KEY: 'world_info', world_names: [],
+            chat_metadata: metadata, METADATA_KEY: 'world_info', world_names: worldNames,
+            lorebookNameCollisionKey,
             translate: identityTranslate,
-            createNewWorldInfo: async () => created,
+            createNewWorldInfo: async name => {
+                if (created) worldNames.push(name);
+                return created;
+            },
             saveMetadata: async () => {
                 if (failSave) throw new Error('Metadata save failed');
                 saved.push(structuredClone(metadata));

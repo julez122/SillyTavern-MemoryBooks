@@ -4,10 +4,10 @@ import sha256 from 'js-sha256';
 
 // Evaluate the real browser modules with explicit SillyTavern/service boundaries.
 // No browser, network, filesystem writes, or provider credentials are used here.
-export async function loadExtensionModule(entry, { values = {}, globals = {}, expose = [] } = {}) {
+export async function loadExtensionModule(entry, { values = {}, globals = {}, expose = [], include = [] } = {}) {
     const real = new Set([
         entry, 'relationshipPromptDefaults.js', 'relationshipPromptMigration.js',
-        'relationshipPromptLegacy.js', 'sidePromptMacros.js',
+        'relationshipPromptLegacy.js', 'sidePromptMacros.js', ...include,
     ]);
     const context = createContext({
         crypto, TextEncoder, structuredClone, URL, Date, setTimeout, clearTimeout,
@@ -18,13 +18,19 @@ export async function loadExtensionModule(entry, { values = {}, globals = {}, ex
     const imports = new Map();
     function moduleFor(file) {
         if (cache.has(file)) return cache.get(file);
-        let source = readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
+        const url = new URL(`../${file}`, import.meta.url);
+        let source = readFileSync(url, 'utf8');
         for (const match of source.matchAll(/import\s*\{([^}]+)\}\s*from\s*['"]([^'"]+)['"]/g)) {
             const names = match[1].split(',').map(part => part.trim().split(/\s+as\s+/)[0]).filter(Boolean);
-            imports.set(`${file}:${match[2]}`, names);
+            const key = `${file}:${match[2]}`;
+            imports.set(key, [...new Set([...(imports.get(key) || []), ...names])]);
         }
         if (file === entry && expose.length) source += `\nexport { ${expose.join(', ')} };`;
-        const mod = new SourceTextModule(source, { context, identifier: file });
+        const mod = new SourceTextModule(source, {
+            context,
+            identifier: file,
+            initializeImportMeta(meta) { meta.url = url.href; },
+        });
         cache.set(file, mod);
         return mod;
     }
@@ -35,7 +41,7 @@ export async function loadExtensionModule(entry, { values = {}, globals = {}, ex
         }
         const file = specifier.replace(/^\.\//, '');
         if (real.has(file)) return moduleFor(file);
-        const names = imports.get(`${parent.identifier}:${specifier}`);
+        const names = imports.get(`${parent.identifier}:${specifier}`) || [];
         return new SyntheticModule(names, function () {
             for (const name of names) this.setExport(name, Object.hasOwn(values, name) ? values[name] : (() => {
                 throw new Error(`Unexpected unstubbed boundary: ${name}`);

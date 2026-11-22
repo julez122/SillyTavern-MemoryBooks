@@ -927,7 +927,7 @@ function buildSidePromptBatchJob({ items, compiledScene, trigger = 'onAfterMemor
 async function executeQueuedSidePromptJob(job, context) {
     const payload = job?.payload || {};
     const tpl = payload.tpl;
-    const lorebookName = String(payload.lorebookName || job.lorebookName || '').trim();
+    const lorebookName = String(payload.lorebookName || job.lorebookName || '');
     if (!tpl || !payload.finalPrompt || !payload.conn || !payload.unifiedTitle || !lorebookName) {
         throw new Error('Side prompt job snapshot is incomplete.');
     }

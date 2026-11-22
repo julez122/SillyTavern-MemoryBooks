@@ -8,7 +8,7 @@ import {
     showLorebookSelectionPopup,
 } from './utils.js';
 import { Popup, POPUP_TYPE, POPUP_RESULT } from '../../../popup.js';
-import { isMemoryProcessing } from './index.js';
+import { isMemoryProcessing, waitForBranchLorebookCopy } from './index.js';
 import { translate } from '../../../i18n.js';
 import { validateLorebookRequirement } from './lorebookValidation.js';
 import { hasPendingProgress } from './stmbProgress.js';
@@ -120,7 +120,9 @@ async function checkAutoSummaryTrigger() {
         if (!settings?.moduleSettings?.autoSummaryEnabled) {
             return;
         }
+        if (!(await waitForBranchLorebookCopy())) return;
 
+        const originMetadata = chat_metadata;
         const stmbData = getSceneMarkers() || {};
         const currentMessageCount = chat.length;
         const currentLastMessage = currentMessageCount - 1;
@@ -185,7 +187,7 @@ async function checkAutoSummaryTrigger() {
 
         // Auto-summary will set new scene markers - no need to clear existing ones
         const lorebookValidation = await validateLorebookForAutoSummary();
-        if (hasPendingProgress()) return;
+        if (chat_metadata !== originMetadata || hasPendingProgress()) return;
         if (!lorebookValidation.valid) {
             console.log(i18n('autosummary.log.blocked', 'STMemoryBooks: Auto-summary blocked - lorebook validation failed: {{error}}', { error: lorebookValidation.error }));
             return; // No lorebook available or user cancelled

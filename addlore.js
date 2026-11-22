@@ -13,6 +13,7 @@ import { moment } from '../../../../lib.js';
 import { executeSlashCommands } from '../../../slash-commands.js';
 import { getSceneMarkers, saveMetadataForCurrentContext } from './sceneManager.js';
 import { i18n } from './i18nHelpers.js';
+import { saveVerifiedMemoryEntry } from './memoryLorebookSave.js';
 import {
     applyFixedSequenceNumber,
     hasSequenceNumberPlaceholder,
@@ -531,7 +532,10 @@ export async function addMemoryToLorebook(memoryResult, lorebookValidation, opti
             }
             : memoryResult;
 
-        const newEntry = createWorldInfoEntry(lorebookValidation.name, lorebookValidation.data);
+        const lorebookData = options.verifySave
+            ? structuredClone(lorebookValidation.data)
+            : lorebookValidation.data;
+        const newEntry = createWorldInfoEntry(lorebookValidation.name, lorebookData);
 
         if (!newEntry) {
             throw new Error(i18n('addlore.errors.createEntryFailed', 'Failed to create new lorebook entry'));
@@ -539,7 +543,7 @@ export async function addMemoryToLorebook(memoryResult, lorebookValidation, opti
 
         const entryTitle = options.entryTitle
             ? sanitizeTitle(String(options.entryTitle))
-            : generateEntryTitle(titleFormat, effectiveMemoryResult, lorebookValidation.data);
+            : generateEntryTitle(titleFormat, effectiveMemoryResult, lorebookData);
         populateLorebookEntry(newEntry, effectiveMemoryResult, entryTitle, lorebookSettings);
         if (options.inclusionGroup) {
             newEntry.group = String(options.inclusionGroup);
@@ -552,7 +556,13 @@ export async function addMemoryToLorebook(memoryResult, lorebookValidation, opti
         if (options.applyCharacterFilters === false || isCharacterAwarenessDisabled({}, effectiveMemoryResult.metadata)) {
             delete newEntry.characterFilter;
         }
-        await saveWorldInfo(lorebookValidation.name, lorebookValidation.data, true);
+        if (options.memorySaveId) newEntry.STMB_memorySaveId = options.memorySaveId;
+        if (options.verifySave) {
+            await saveVerifiedMemoryEntry(lorebookValidation.name, lorebookData, newEntry);
+            lorebookValidation.data.entries[newEntry.uid] = newEntry;
+        } else {
+            await saveWorldInfo(lorebookValidation.name, lorebookData, true);
+        }
 
         if (options.showNotification !== false && settings.moduleSettings?.showNotifications !== false) {
             toastr.success(

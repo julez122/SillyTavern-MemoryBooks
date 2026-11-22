@@ -1,3 +1,5 @@
+import { lorebookNameCollisionKey } from './lorebookNames.js';
+
 export const BRANCH_LOREBOOK_METADATA_KEY = 'branchLorebookCopies';
 export const BRANCH_LOREBOOK_METADATA_VERSION = 1;
 
@@ -8,13 +10,6 @@ function cloneValue(value) {
         return structuredClone(value);
     }
     return value === undefined ? undefined : JSON.parse(JSON.stringify(value));
-}
-
-function normalizeName(value) {
-    return String(value || '')
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .toLocaleLowerCase();
 }
 
 function formatText(template, params = {}) {
@@ -75,7 +70,7 @@ export function resolveActiveLorebookBindings(snapshot, resolvedPrimary = undefi
         const primaryValue = resolvedPrimary === undefined
             ? (snapshot.manualModeEnabled ? snapshot.manualLorebook : snapshot.chatBoundLorebook)
             : resolvedPrimary;
-        const primary = String(primaryValue || '').trim();
+        const primary = String(primaryValue || '');
         if (!primary) return null;
         const characterBindings = snapshot.narratorCharacterLorebooks
             && typeof snapshot.narratorCharacterLorebooks === 'object'
@@ -84,7 +79,7 @@ export function resolveActiveLorebookBindings(snapshot, resolvedPrimary = undefi
             : {};
         const sourceNames = [primary];
         for (const value of Object.values(characterBindings)) {
-            const name = String(value || '').trim();
+            const name = String(value || '');
             if (name && !sourceNames.includes(name)) sourceNames.push(name);
         }
         return {
@@ -98,18 +93,18 @@ export function resolveActiveLorebookBindings(snapshot, resolvedPrimary = undefi
     }
     if (!snapshot.manualModeEnabled) {
         const primaryValue = resolvedPrimary === undefined ? snapshot.chatBoundLorebook : resolvedPrimary;
-        const primary = String(primaryValue || '').trim();
+        const primary = String(primaryValue || '');
         return primary
             ? { mode: 'chat-bound', primary, characterBindings: {}, sourceNames: [primary] }
             : null;
     }
 
-    if (!snapshot.isGroupChat && String(snapshot.lockedLorebookName || '').trim()) {
+    if (!snapshot.isGroupChat && snapshot.lockedLorebookName) {
         return null;
     }
 
     const primaryValue = resolvedPrimary === undefined ? snapshot.manualLorebook : resolvedPrimary;
-    const primary = String(primaryValue || '').trim();
+    const primary = String(primaryValue || '');
     if (!primary) return null;
 
     const allCharacterBindings = snapshot.isGroupChat && snapshot.manualCharacterLorebooks
@@ -133,7 +128,7 @@ export function resolveActiveLorebookBindings(snapshot, resolvedPrimary = undefi
     const preservedCharacterBindings = Object.fromEntries(preservedCharacterBindingEntries);
     const sourceNames = [primary];
     for (const value of Object.values(characterBindings)) {
-        const name = String(value || '').trim();
+        const name = String(value || '');
         if (name && !sourceNames.includes(name)) sourceNames.push(name);
     }
     return {
@@ -147,27 +142,27 @@ export function resolveActiveLorebookBindings(snapshot, resolvedPrimary = undefi
 
 function getLineageRoot(sourceName, marker) {
     const mappings = Array.isArray(marker?.mappings) ? marker.mappings : [];
-    const match = mappings.find(item => normalizeName(item?.copyName) === normalizeName(sourceName));
-    return String(match?.rootName || sourceName).trim();
+    const match = mappings.find(item => item?.copyName === sourceName);
+    return String(match?.rootName || sourceName).trim() || 'Memory Book';
 }
 
 export function planBranchLorebookCopies(sourceNames, marker, existingNames) {
-    const sources = Array.from(new Set((sourceNames || []).map(name => String(name || '').trim()).filter(Boolean)));
+    const sources = Array.from(new Set((sourceNames || []).map(name => String(name || '')).filter(Boolean)));
     if (sources.length === 0) return { branchNumber: null, mappings: [] };
 
     const roots = sources.map(sourceName => ({ sourceName, rootName: getLineageRoot(sourceName, marker) }));
-    if (new Set(roots.map(item => normalizeName(item.rootName))).size !== roots.length) {
+    if (new Set(roots.map(item => lorebookNameCollisionKey(item.rootName))).size !== roots.length) {
         throw new Error('Multiple active Memory Books resolve to the same branch lineage root.');
     }
 
-    const occupied = new Set((existingNames || []).map(normalizeName));
+    const occupied = new Set((existingNames || []).map(lorebookNameCollisionKey));
     for (let branchNumber = 1; branchNumber <= 999999; branchNumber++) {
         const mappings = roots.map(({ sourceName, rootName }) => ({
             sourceName,
             rootName,
             copyName: `${rootName} Branch ${branchNumber}`,
         }));
-        const candidates = mappings.map(item => normalizeName(item.copyName));
+        const candidates = mappings.map(item => lorebookNameCollisionKey(item.copyName));
         if (new Set(candidates).size !== candidates.length) continue;
         if (candidates.every(candidate => !occupied.has(candidate))) {
             return { branchNumber, mappings };
@@ -186,7 +181,7 @@ export function cloneLorebookForBranch(data, { parentChatId, branchChatId, copyN
         ) {
             entry.STMB_chatId = String(branchChatId);
         }
-        const canonicalName = String(entry?.STMB_canonicalLorebook || '').trim();
+        const canonicalName = String(entry?.STMB_canonicalLorebook || '');
         if (canonicalName && copyNameBySource.has(canonicalName)) {
             entry.STMB_canonicalLorebook = copyNameBySource.get(canonicalName);
         }
@@ -209,7 +204,7 @@ export function applyBranchLorebookBindings(chatMetadata, bindings, copyNameBySo
         }
         const mapped = new Map(Object.entries(bindings.characterBindings || {}).map(([id, sourceName]) => [
             id,
-            copyNameBySource.get(String(sourceName || '').trim()) || sourceName,
+            copyNameBySource.get(String(sourceName || '')) || sourceName,
         ]));
         for (const member of stmbData.narratorMode?.members || []) {
             if (mapped.has(member.id)) member.lorebookName = mapped.get(member.id);
@@ -221,7 +216,7 @@ export function applyBranchLorebookBindings(chatMetadata, bindings, copyNameBySo
         ? Object.fromEntries(
             Object.entries(bindings.characterBindings).map(([key, sourceName]) => [
                 key,
-                copyNameBySource.get(String(sourceName || '').trim()) || sourceName,
+                copyNameBySource.get(String(sourceName || '')) || sourceName,
             ]),
         )
         : {};
@@ -264,6 +259,7 @@ export function clearActiveBranchLorebookBindings(chatMetadata, bindings) {
 export function createBranchLorebookController(dependencies) {
     const deps = dependencies || {};
     let previousSnapshot = null;
+    const pendingCopies = new Map();
 
     function translate(fallback, key) {
         return typeof deps.translate === 'function' ? deps.translate(fallback, key) : fallback;
@@ -309,9 +305,9 @@ export function createBranchLorebookController(dependencies) {
             manualModeEnabled: !!moduleSettings.manualModeEnabled,
             isGroupChat: !!deps.isGroupChat?.(),
             isNarratorMode: !!deps.isNarratorMode?.(),
-            chatBoundLorebook: String(chatMetadata.world_info || '').trim(),
-            manualLorebook: String(stmbData.manualLorebook || '').trim(),
-            lockedLorebookName: String(deps.getLockedLorebookName?.() || '').trim(),
+            chatBoundLorebook: String(chatMetadata.world_info || ''),
+            manualLorebook: String(stmbData.manualLorebook || ''),
+            lockedLorebookName: String(deps.getLockedLorebookName?.() || ''),
             lockedCharacterBindingKeys: cloneValue(
                 deps.getLockedCharacterBindingKeys?.() || [],
             ),
@@ -388,10 +384,13 @@ export function createBranchLorebookController(dependencies) {
 
             let mappings = [];
             try {
+                const listedNames = deps.getWorldNames?.();
                 const sourceDataByName = new Map();
                 for (const sourceName of bindings.sourceNames) {
-                    const data = await deps.loadWorldInfo?.(sourceName);
-                    if (!data) {
+                    const data = listedNames && !listedNames.includes(sourceName)
+                        ? null
+                        : await deps.loadWorldInfo?.(sourceName);
+                    if (!data?.entries) {
                         throw new Error(formatText(
                             translate('Memory Book "{{name}}" could not be loaded.', 'STMemoryBooks_BranchCopyLoadFailed'),
                             { name: sourceName },
@@ -419,8 +418,7 @@ export function createBranchLorebookController(dependencies) {
 
                 await deps.updateWorldInfoList?.();
                 const refreshedNames = deps.getWorldNames?.() || [];
-                const refreshedSet = new Set(refreshedNames.map(normalizeName));
-                const missingCopies = mappings.filter(item => !refreshedSet.has(normalizeName(item.copyName)));
+                const missingCopies = mappings.filter(item => !refreshedNames.includes(item.copyName));
                 if (missingCopies.length > 0) {
                     throw new Error(formatText(
                         translate('Memory Book copy "{{name}}" was not created.', 'STMemoryBooks_BranchCopyCreateFailed'),
@@ -487,13 +485,22 @@ export function createBranchLorebookController(dependencies) {
         getPreviousSnapshot() {
             return previousSnapshot;
         },
+        getPendingCopy(chatId) {
+            return pendingCopies.get(String(chatId || '').trim());
+        },
         async handleChatChanged(chatId = null) {
             const current = capture(chatId);
             const previous = previousSnapshot;
             previousSnapshot = current;
             if (!shouldCopyForChatChange(previous, current)) return false;
-            await processBranch(previous, current);
-            previousSnapshot = capture();
+            const copy = processBranch(previous, current);
+            pendingCopies.set(current.chatId, copy);
+            try {
+                await copy;
+                previousSnapshot = capture();
+            } finally {
+                if (pendingCopies.get(current.chatId) === copy) pendingCopies.delete(current.chatId);
+            }
             return true;
         },
     };

@@ -17,6 +17,10 @@ Install the patched extension files, including **index.build.js**, then reload S
 
 Developer commands (from this folder): `node bin/update-relationship-prompts.js` synchronizes neutral translations/packs and the legacy recognition hashes; `node --experimental-vm-modules --test` runs tests; `bun run build.ts` rebuilds the files loaded by SillyTavern. Historical wording exists only in migration recognition and regression fixtures, not in active generation defaults. See [CONTEXT.md](CONTEXT.md) for patch architecture and verification status.
 
+## 2026-11-22 duplicate-lorebook fix on `custom-features`
+
+New names are trimmed after truncation and checked for same-label collisions. The queue, branch sources, and related lorebook lookups use existing names verbatim. Branch copying verifies and binds its own destination before a memory request proceeds. Single-book saves confirm the persisted entry before progress and editor refresh. Queued retries retain the approved draft and stable save ID until the write is confirmed. Existing duplicate books can be repaired by explicitly rebinding to the populated file.
+
 ---
 
 # Original README

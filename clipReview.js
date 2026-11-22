@@ -250,7 +250,7 @@ export async function runClipReviewAfterMemory(compiledScene, profile = null, op
     const names = Array.from(new Set([
         ...(Array.isArray(options.lorebookNames) ? options.lorebookNames : []),
         options.lorebookName,
-    ].map(name => String(name || '').trim()).filter(Boolean)));
+    ].map(name => String(name || '')).filter(Boolean)));
     if (names.length === 0) return [];
     const template = await getTemplate(CLIP_REVIEW_TEMPLATE_KEY);
     if (!template?.prompt?.trim()) throw new Error('The Memory Assistance prompt is missing.');
@@ -443,7 +443,7 @@ export function buildQueuedMemoryAssistanceJobs({ lorebookNames = [], compiledSc
     );
     if (mode === MEMORY_ASSISTANCE_MODE_OFF) return [];
     const names = Array.from(new Set((lorebookNames || [])
-        .map(name => String(name || '').trim())
+        .map(name => String(name || ''))
         .filter(Boolean)));
     return names.map((lorebookName, index) => ({
         type: 'memoryAssistance',
@@ -469,7 +469,7 @@ export function buildQueuedMemoryAssistanceJobs({ lorebookNames = [], compiledSc
 
 export async function executeQueuedMemoryAssistanceJob(job, context) {
     const payload = job?.payload || {};
-    const lorebookName = String(payload.lorebookName || job?.lorebookName || '').trim();
+    const lorebookName = String(payload.lorebookName || job?.lorebookName || '');
     if (!payload.compiledScene || !lorebookName) {
         throw new Error('Memory Assistance job snapshot is incomplete.');
     }
@@ -632,7 +632,7 @@ export async function showClipReviewSuggestionsPopup(options = {}) {
         toastr.error(tr('STMemoryBooks_Compaction_NoLorebooks', 'No Memory Books were found.'), 'STMemoryBooks');
         return;
     }
-    const requestedName = String(options.lorebookName || '').trim();
+    const requestedName = String(options.lorebookName || '');
     const defaultName = requestedName && world_names.includes(requestedName)
         ? requestedName
         : getDefaultReviewLorebookName();

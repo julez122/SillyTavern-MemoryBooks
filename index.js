@@ -54,6 +54,11 @@ import {
 import { autoCreateLorebook } from "./autocreate.js";
 import { createBranchLorebookController } from "./branchLorebooks.js";
 import {
+  findMemoryBySaveId,
+  readExistingLorebookForMemory,
+  restoreConfirmedMemoryInCache,
+} from "./memoryLorebookSave.js";
+import {
   initializePendingProgress, progressChatLoaded, captureProgressSource, buildProgressOrigin,
   guardPendingProgress, hasPendingProgress, invalidatePendingProgress, showPendingProgress, pendingProgressLabel,
 } from "./stmbProgress.js";
@@ -694,6 +699,14 @@ function getBranchLorebookController() {
     logger: console,
   });
   return branchLorebookController;
+}
+
+export async function waitForBranchLorebookCopy() {
+  const metadata = chat_metadata;
+  const chatId = getCurrentChatId();
+  const copy = getBranchLorebookController().getPendingCopy(chatId);
+  if (copy) await copy;
+  return chat_metadata === metadata && getCurrentChatId() === chatId;
 }
 
 // Current state variables
@@ -3526,12 +3539,12 @@ function getManualGroupCopyTargets(memoryResult, options = {}) {
 
 function getManualGroupTouchedLorebookNames(primaryLorebookName, copyTargets = []) {
   const names = new Set();
-  const primaryName = String(primaryLorebookName || "").trim();
+  const primaryName = String(primaryLorebookName || "");
   if (primaryName) {
     names.add(primaryName);
   }
   for (const target of copyTargets) {
-    const lorebookName = String(target?.lorebookName || "").trim();
+    const lorebookName = String(target?.lorebookName || "");
     if (lorebookName) {
       names.add(lorebookName);
     }
@@ -3545,7 +3558,7 @@ function getMemoryWriteResultLorebookNames(addResult, fallbackName = '') {
     ...(Array.isArray(addResult?.lorebookNames) ? addResult.lorebookNames : []),
     ...(Array.isArray(addResult?.copiedResults) ? addResult.copiedResults.map(result => result?.lorebookName) : []),
     fallbackName,
-  ].map(name => String(name || '').trim()).filter(Boolean)));
+  ].map(name => String(name || '')).filter(Boolean)));
 }
 
 function getManualGroupCopyTargetSpeakerNames(target, fallbackNames = []) {
@@ -3751,9 +3764,9 @@ function withCharacterGapMarkers(entries, groupLorebookData, memberOrMembers) {
 async function withLorebookWriteLanes(lorebookNames, task) {
   const names = Array.from(new Set(
     (Array.isArray(lorebookNames) ? lorebookNames : [])
-      .map((name) => String(name || "").trim())
+      .map((name) => String(name || ""))
       .filter(Boolean),
-  )).sort((a, b) => a.localeCompare(b));
+  )).sort();
 
   const runAt = async (index) => {
     if (index >= names.length) {
@@ -3769,7 +3782,7 @@ async function withLorebookWriteLanes(lorebookNames, task) {
 }
 
 async function addMemoryToManualGroupLorebooks(memoryResult, lorebookValidation, options = {}) {
-  const primaryLorebookName = String(lorebookValidation?.name || "").trim();
+  const primaryLorebookName = String(lorebookValidation?.name || "");
   const copyTargets = (Array.isArray(options.copyTargets)
     ? options.copyTargets
     : getManualGroupCopyTargets(memoryResult, options));
@@ -4915,7 +4928,7 @@ async function commitRegeneratedLorebookEntry({
 
 async function executeQueuedLorebookRegenerationJob(job, jobContext) {
   const payload = job?.payload || {};
-  const lorebookName = String(payload.lorebookName || job.lorebookName || "").trim();
+  const lorebookName = String(payload.lorebookName || job.lorebookName || "");
   const entryUid = String(payload.entryUid || "").trim();
   const prepared = payload.prepared;
   if (!lorebookName || !entryUid || !prepared?.kind || !payload.originalEntry) {
@@ -4992,7 +5005,7 @@ async function handleLorebookEntryRegeneration(button) {
     return;
   }
 
-  const lorebookName = String(button?.dataset?.lorebookName || "").trim();
+  const lorebookName = String(button?.dataset?.lorebookName || "");
   const entryUid = String(button?.dataset?.entryUid || "").trim();
   if (!lorebookName || !entryUid) return;
   const task = createStmbInFlightTask(`Regenerate:${lorebookName}:${entryUid}`);
@@ -5671,11 +5684,16 @@ async function executeMemoryGeneration(
               characterMemoryResultsByLorebookName: characterFocusedMemories?.characterMemoryResultsByLorebookName,
             },
           )
-        : await addMemoryToLorebook(
-            finalMemoryResult,
-            lorebookValidation,
-            automaticGroupAddOptions,
-          );
+        : await withStmbWriteLane({ type: "lorebook", name: lorebookValidation.name }, async () => {
+            await readExistingLorebookForMemory(lorebookValidation.name);
+            const data = await loadWorldInfo(lorebookValidation.name);
+            stmbTask.throwIfStopped();
+            return await addMemoryToLorebook(
+              finalMemoryResult,
+              { ...lorebookValidation, data },
+              { ...automaticGroupAddOptions, verifySave: true },
+            );
+          });
 
     if (!addResult.success) {
       throw new Error(addResult.error || "Failed to add memory to lorebook");
@@ -6040,7 +6058,7 @@ async function buildQueuedMemoryJob(
     return null;
   }
   compiledScene.additionalContextEntries = deepClone(additionalContextSnapshot.entries);
-  const lorebookName = String(lorebookValidation?.name || "").trim();
+  const lorebookName = String(lorebookValidation?.name || "");
 
   return {
     type: "memory",
@@ -6255,7 +6273,7 @@ async function executeQueuedMemoryJob(job, jobContext) {
   const compiledScene = payload.compiledScene;
   const profileSettings = payload.profileSettings;
   const settings = payload.settings || initializeSettings();
-  const lorebookName = String(payload.lorebookName || job.lorebookName || "").trim();
+  const lorebookName = String(payload.lorebookName || job.lorebookName || "");
   if (!sceneData || !compiledScene || !profileSettings || !lorebookName) {
     throw new Error("Memory job snapshot is incomplete.");
   }
@@ -6288,44 +6306,47 @@ async function executeQueuedMemoryJob(job, jobContext) {
     return;
   }
 
-  jobContext.setState("generating", { detail: profileSettings.name || "Memory" });
-  const memoryResult = await createMemory(compiledScene, profileSettings, {
-    tokenWarningThreshold: payload.tokenThreshold,
-    signal: jobContext.signal,
-  });
-  jobContext.throwIfCancelled();
+  let finalMemoryResult = payload.approvedMemory;
+  if (!finalMemoryResult) {
+    jobContext.setState("generating", { detail: profileSettings.name || "Memory" });
+    const memoryResult = await createMemory(compiledScene, profileSettings, {
+      tokenWarningThreshold: payload.tokenThreshold,
+      signal: jobContext.signal,
+    });
+    jobContext.throwIfCancelled();
 
-  let finalMemoryResult = memoryResult;
-  if (settings.moduleSettings?.showMemoryPreviews) {
-    const approval = await awaitStmbJobApproval(
-      jobContext,
-      {
-        kind: "memoryApproval",
-        title: "Memory",
-        detail: job.detail,
-        open: async () => {
-          const result = await showMemoryPreviewPopup(memoryResult, sceneData, profileSettings);
-          if (result?.action === "cancel") return { decision: "cancel" };
-          if (result?.action === "retry") return { decision: "retry" };
-          if (result?.action === "edit") return { decision: "accept", editedData: result.memoryData };
-          return { decision: "accept" };
+    finalMemoryResult = memoryResult;
+    if (settings.moduleSettings?.showMemoryPreviews) {
+      const approval = await awaitStmbJobApproval(
+        jobContext,
+        {
+          kind: "memoryApproval",
+          title: "Memory",
+          detail: job.detail,
+          open: async () => {
+            const result = await showMemoryPreviewPopup(memoryResult, sceneData, profileSettings);
+            if (result?.action === "cancel") return { decision: "cancel" };
+            if (result?.action === "retry") return { decision: "retry" };
+            if (result?.action === "edit") return { decision: "accept", editedData: result.memoryData };
+            return { decision: "accept" };
+          },
         },
-      },
-      { detail: job.detail },
-    );
-    if (approval?.decision === "cancel" || approval?.decision === "reject") {
-      jobContext.patch({ state: "canceled", detail: "Canceled in approval" });
-      return;
-    }
-    if (approval?.decision === "retry") {
-      throw new Error("Retry requested; use the job retry action to run the original snapshot again.");
-    }
-    if (approval?.editedData) {
-      finalMemoryResult = approval.editedData;
+        { detail: job.detail },
+      );
+      if (approval?.decision === "cancel" || approval?.decision === "reject") {
+        jobContext.patch({ state: "canceled", detail: "Canceled in approval" });
+        return;
+      }
+      if (approval?.decision === "retry") {
+        throw new Error("Retry requested; use the job retry action to run the original snapshot again.");
+      }
+      finalMemoryResult = approval?.editedData || memoryResult;
     }
   }
 
   jobContext.throwIfCancelled();
+  payload.approvedMemory = finalMemoryResult;
+  const memorySaveId = payload.progressOperationId || (payload.progressOperationId = job.id);
   jobContext.setState("saving", { detail: lorebookName });
   let addResult = null;
   let latestLorebookData = null;
@@ -6364,6 +6385,24 @@ async function executeQueuedMemoryJob(job, jobContext) {
     : [lorebookName];
 
   await withLorebookWriteLanes(lorebookWriteLaneNames, async () => {
+    if (!shouldWriteManualGroupLorebooks) {
+      const persisted = await readExistingLorebookForMemory(lorebookName);
+      const savedEntry = findMemoryBySaveId(persisted, memorySaveId);
+      if (savedEntry) {
+        await restoreConfirmedMemoryInCache(lorebookName, persisted, savedEntry);
+        if (isStmbJobChatCurrent(job.chatRef)) {
+          try {
+            reloadEditor(lorebookName);
+          } catch (error) {
+            console.warn("STMemoryBooks: Could not refresh the lorebook editor:", error);
+          }
+        }
+        addResult = { success: true, entryTitle: savedEntry.comment, lorebookName };
+        latestLorebookData = persisted;
+        return;
+      }
+    }
+    jobContext.throwIfCancelled();
     const freshLorebook = await loadWorldInfo(lorebookName);
     if (!freshLorebook?.entries) {
       throw new Error(`Lorebook "${lorebookName}" could not be loaded.`);
@@ -6376,6 +6415,7 @@ async function executeQueuedMemoryJob(job, jobContext) {
         throw error;
       }
     }
+    jobContext.throwIfCancelled();
     const baseValidation = { valid: true, name: lorebookName, data: freshLorebook };
     addResult =
       shouldWriteManualGroupLorebooks
@@ -6402,6 +6442,8 @@ async function executeQueuedMemoryJob(job, jobContext) {
               autoHide: false,
               refreshEditor: getStmbChatKey(job.chatRef) === getStmbChatKey(),
               updateHighestMemoryProcessed: false,
+              verifySave: true,
+              memorySaveId,
             },
           );
     if (!addResult?.success) {
@@ -6419,9 +6461,10 @@ async function executeQueuedMemoryJob(job, jobContext) {
   };
   payload.resumeSavedMemory = true;
   payload.retryMemoryResult = deepClone(job.result);
+  delete payload.approvedMemory;
   const progressResult = await updateHighestMemoryProcessedForChatRef(job.chatRef, sceneData.sceneEnd, {
     jobId: job.id,
-    operationId: payload.progressOperationId || (payload.progressOperationId = job.id),
+    operationId: memorySaveId,
     origin: payload.progressOrigin,
   });
   jobContext.patch({ result: { ...job.result, progressStatus: progressResult.status } });
@@ -6624,7 +6667,7 @@ async function runConsolidationPreviewWorkflow({
 
 async function executeQueuedConsolidationJob(job, jobContext) {
   const payload = job?.payload || {};
-  const lorebookName = String(payload.lorebookName || job.lorebookName || "").trim();
+  const lorebookName = String(payload.lorebookName || job.lorebookName || "");
   const targetTier = clampInt(Number(payload.targetTier), 1, 6);
   const selectedEntries = Array.isArray(payload.selectedEntries) ? payload.selectedEntries : [];
   if (!lorebookName || selectedEntries.length === 0) {
@@ -6798,6 +6841,7 @@ async function executeQueuedConsolidationJob(job, jobContext) {
 }
 
 async function initiateMemoryCreation(selectedProfileIndex = null) {
+  if (!(await waitForBranchLorebookCopy())) return false;
   if (guardPendingProgress()) return false;
   // Early validation checks (no flag set yet) - GROUP CHAT COMPATIBLE
   const context = getCurrentMemoryBooksContext();
@@ -6877,6 +6921,7 @@ async function initiateMemoryCreation(selectedProfileIndex = null) {
     }
 
     const lorebookValidation = await validateLorebook();
+    if (!isStmbJobChatCurrent(memoryOriginSnapshot.chatRef)) return false;
     if (!lorebookValidation.valid) {
       if (!lorebookValidation.handled) {
         console.error(
@@ -6957,6 +7002,7 @@ async function initiateMemoryCreation(selectedProfileIndex = null) {
       isProcessingMemory = false;
       return false; // User cancelled
     }
+    if (!isStmbJobChatCurrent(memoryOriginSnapshot.chatRef)) return false;
     if (guardPendingProgress(memoryOriginSnapshot.chatKey)) {
       isProcessingMemory = false;
       return false;

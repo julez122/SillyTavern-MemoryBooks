@@ -1040,7 +1040,7 @@ export async function updateHighestMemoryProcessedForChatRef(chatRef, sceneEnd, 
 }
 
 export async function loadLatestLorebookForJob(lorebookName) {
-    const name = String(lorebookName || '').trim();
+    const name = String(lorebookName || '');
     if (!name) {
         throw new Error('Missing lorebook name.');
     }
