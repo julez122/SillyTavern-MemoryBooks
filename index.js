@@ -11139,7 +11139,7 @@ async function showAutomaticMemoriesSettingsPopup() {
 }
 
 function getCharacterAwareDisabledReason() {
-  return translate("Disabled and not applied because ‘character-aware memories’ is unchecked in General Settings.", "STMemoryBooks_CharacterAwareDisabled");
+  return translate("Disabled and not applied because ‘Character-aware memories’ is unchecked in General Settings.", "STMemoryBooks_CharacterAwareDisabled");
 }
 
 function syncGroupSettingsControls(popupElement) {

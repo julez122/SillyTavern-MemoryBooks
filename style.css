@@ -3,7 +3,6 @@
   --valid-point: #8de2cb; /* Color for valid selection points of the message action buttons */
 }
 
-
 /* --- CORE BUTTON STYLES --- */
 
 /* Base styling for all scene marker buttons */
@@ -832,15 +831,15 @@ dialog.stmb-popup > div.popup-body > div.popup-content {
 }
 
 button.menu_button.stmb-jobs-row-action.interactable {
-    font-size: 11px;
-    min-height: 21px;
-    height: 21px;
-    align-self: baseline;
+  font-size: 11px;
+  min-height: 21px;
+  height: 21px;
+  align-self: baseline;
 }
 
 .stmb-jobs-empty {
-    opacity: 0.6;
-    font-style: italic;
+  opacity: 0.6;
+  font-style: italic;
 }
 
 .stmb-jobs-row-header {
@@ -862,11 +861,7 @@ button.menu_button.stmb-jobs-row-action.interactable {
   font-size: 12px;
   border: 1px solid currentColor;
   padding: 2px 8px;
-  background-color: color-mix(
-    in srgb,
-    currentColor 15%,
-    transparent
-    );
+  background-color: color-mix(in srgb, currentColor 15%, transparent);
 }
 
 .stmb-jobs-row-main strong {
@@ -944,10 +939,20 @@ button.menu_button.stmb-jobs-row-action.interactable {
   display: inline-flex;
   align-items: center;
   gap: 0.35em;
-  width: auto;
-  margin-inline-start: 0.5em;
-  padding: 0.2em 0.55em;
-  font-size: 0.85em;
+  width: fit-content;
+  padding: 0 5px;
+  font-size: 11px;
+  margin-left: 14.3px;
+  min-height: 0;
+  height: 25px;
+}
+
+span.wi-entry-content-counters > .stmb-regenerate-entry > span {
+  font-size: 11px;
+}
+
+span.wi-entry-content-counters > .stmb-regenerate-entry > i {
+  font-size: 11px;
 }
 
 .stmb-regeneration-columns {
@@ -1001,4 +1006,18 @@ small.opacity50p {
   font-size: 10px;
   display: block;
   margin-bottom: 5px;
+}
+
+@media (max-width: 700px) {
+  #stmb-pm-edit-prompt,
+  #stmb-apm-edit-prompt {
+    height: 66dvh;
+  }
+
+  #stmb-sp-edit-prompt {
+    height: 45dvh;
+  }
+  #stmb-sp-edit-response-format {
+    height: 75dvh;
+  }
 }

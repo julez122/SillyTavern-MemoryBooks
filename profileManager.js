@@ -1005,7 +1005,7 @@ function setupProfileEditEventHandlers(popupInstance, settings, options = {}) {
         const enabled = !!popupElement.querySelector('#stmb-profile-use-group-specific-prompts')?.checked;
         const fields = popupElement.querySelector('#stmb-profile-group-specific-prompts');
         fields?.classList.toggle('displayNone', !enabled && !disabled);
-        const reason = translate("Disabled and not applied because ‘character-aware memories’ is unchecked in General Settings.", 'STMemoryBooks_CharacterAwareDisabled');
+        const reason = translate("Disabled and not applied because ‘Character-aware memories’ is unchecked in General Settings.", 'STMemoryBooks_CharacterAwareDisabled');
         setGroupSettingDisabled(popupElement.querySelector('#stmb-profile-use-group-specific-prompts')?.closest('label'), disabled, reason);
         for (const label of fields?.querySelectorAll('label') || []) {
             setGroupSettingDisabled(label, disabled, reason);
