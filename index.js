@@ -245,6 +245,7 @@ import {
   cancelStmbJobsForChat,
   enqueueStmbJob,
   getCurrentStmbChatRef,
+  getStmbChatIdentity,
   getStmbChatKey,
   hasActiveStmbJobs,
   initStmbJobsIfTopInfoBarEnabled,
@@ -702,11 +703,10 @@ function getBranchLorebookController() {
 }
 
 export async function waitForBranchLorebookCopy() {
-  const metadata = chat_metadata;
-  const chatId = getCurrentChatId();
-  const copy = getBranchLorebookController().getPendingCopy(chatId);
+  const originChat = getStmbChatIdentity();
+  const copy = getBranchLorebookController().getPendingCopy(getCurrentChatId());
   if (copy) await copy;
-  return chat_metadata === metadata && getCurrentChatId() === chatId;
+  return getStmbChatIdentity() === originChat;
 }
 
 // Current state variables

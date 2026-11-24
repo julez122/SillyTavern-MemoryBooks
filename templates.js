@@ -31,10 +31,10 @@ border-radius: 5px; padding: 0;">
         <div id="stmb-scene" class="padding10 marginBot10">
             <div class="marginBot5" data-i18n="STMemoryBooks_CurrentScene" style="font-size: 14px;font-weight: 600; letter-spacing: 1px; font-family: 'Inconsolata Custom', monospace;">Current Scene:</div>
             <div class="padding10 marginTop5 stmb-box">
-                <pre><code id="stmb-scene-block"><span data-i18n="STMemoryBooks_Start" style="font-weight: bold;color: var(--SmartThemeQuoteColor);">Start:</span><span data-i18n="STMemoryBooks_Message">Message</span> #{{sceneData.sceneStart}} ({{sceneData.startSpeaker}})
+                <pre><code id="stmb-scene-block"><span data-i18n="STMemoryBooks_Start" style="font-weight: bold;color: var(--SmartThemeQuoteColor);">Start</span>:<span data-i18n="STMemoryBooks_Message">Message</span> #{{sceneData.sceneStart}} ({{sceneData.startSpeaker}})
 {{sceneData.startExcerpt}}
 
-<span data-i18n="STMemoryBooks_End" style="font-weight: bold;color: var(--SmartThemeQuoteColor);">End:</span><span data-i18n="STMemoryBooks_Message">Message</span> #{{sceneData.sceneEnd}} ({{sceneData.endSpeaker}})
+<span data-i18n="STMemoryBooks_End" style="font-weight: bold;color: var(--SmartThemeQuoteColor);">End</span>:<span data-i18n="STMemoryBooks_Message">Message</span> #{{sceneData.sceneEnd}} ({{sceneData.endSpeaker}})
 {{sceneData.endExcerpt}}
 
 <span data-i18n="STMemoryBooks_Messages" style="font-weight: bold;color: var(--SmartThemeQuoteColor);">Messages</span>: {{sceneData.messageCount}} | <span data-i18n="STMemoryBooks_EstimatedTokens" style="font-weight: bold;color: var(--SmartThemeQuoteColor);">Estimated tokens</span>: {{sceneData.estimatedTokens}}</code></pre>

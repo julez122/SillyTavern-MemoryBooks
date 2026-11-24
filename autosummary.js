@@ -11,11 +11,11 @@ import { Popup, POPUP_TYPE, POPUP_RESULT } from '../../../popup.js';
 import { isMemoryProcessing, waitForBranchLorebookCopy } from './index.js';
 import { translate } from '../../../i18n.js';
 import { validateLorebookRequirement } from './lorebookValidation.js';
+import { getStmbChatIdentity } from './stmbJobs.js';
 import { hasPendingProgress } from './stmbProgress.js';
 import { createSceneRequest, compileScene, estimateTokenCount } from './chatcompile.js';
 
-let autoSummarySkippedForProcessing = false;
-let autoSummarySkippedMarkersRef = null;
+let skippedAutoSummaryChat = null;
 
 /**
  * i18n helper: translate with Mustache-style {{var}} interpolation
@@ -122,7 +122,7 @@ async function checkAutoSummaryTrigger() {
         }
         if (!(await waitForBranchLorebookCopy())) return;
 
-        const originMetadata = chat_metadata;
+        const originChat = getStmbChatIdentity();
         const stmbData = getSceneMarkers() || {};
         const currentMessageCount = chat.length;
         const currentLastMessage = currentMessageCount - 1;
@@ -141,8 +141,7 @@ async function checkAutoSummaryTrigger() {
 
         // Check if memory creation is in progress
         if (isMemoryProcessing()) {
-            autoSummarySkippedForProcessing = true;
-            autoSummarySkippedMarkersRef = stmbData;
+            skippedAutoSummaryChat = originChat;
             console.log(i18n('autosummary.log.skippedInProgress', 'STMemoryBooks: Auto-summary skipped - memory creation in progress'));
             return;
         }
@@ -187,15 +186,20 @@ async function checkAutoSummaryTrigger() {
 
         // Auto-summary will set new scene markers - no need to clear existing ones
         const lorebookValidation = await validateLorebookForAutoSummary();
-        if (chat_metadata !== originMetadata || hasPendingProgress()) return;
+        if (getStmbChatIdentity() !== originChat || hasPendingProgress()) return;
         if (!lorebookValidation.valid) {
             console.log(i18n('autosummary.log.blocked', 'STMemoryBooks: Auto-summary blocked - lorebook validation failed: {{error}}', { error: lorebookValidation.error }));
             return; // No lorebook available or user cancelled
         }
 
-        // Clear any postpone flag since we're proceeding with auto-summary
-        if (stmbData.autoSummaryNextPromptAt) {
-            delete stmbData.autoSummaryNextPromptAt;
+        const currentMarkers = getSceneMarkers() || {};
+        const currentHighest = Number.isFinite(currentMarkers.highestMemoryProcessed) ? currentMarkers.highestMemoryProcessed : -1;
+        if (currentHighest !== highestProcessed || chat.length < currentMessageCount) return;
+
+        // Clear any elapsed postpone flag since we're proceeding with auto-summary.
+        if (currentMarkers.autoSummaryNextPromptAt) {
+            if (chat.length < currentMarkers.autoSummaryNextPromptAt) return;
+            delete currentMarkers.autoSummaryNextPromptAt;
             saveMetadataForCurrentContext();
             console.log(i18n('autosummary.log.clearedPostpone', 'STMemoryBooks: Cleared auto-summary postpone flag'));
         }
@@ -215,12 +219,13 @@ async function checkAutoSummaryTrigger() {
         console.log(i18n('autosummary.log.triggered', 'STMemoryBooks: Auto-summary triggered - creating memory for range {{start}}-{{end}}', { start: sceneStart, end: sceneEnd }));
 
         // Set scene markers for the range we want to process
-        stmbData.sceneStart = sceneStart;
-        stmbData.sceneEnd = sceneEnd;
+        currentMarkers.sceneStart = sceneStart;
+        currentMarkers.sceneEnd = sceneEnd;
         saveMetadataForCurrentContext();
 
         // Use the existing memory creation system via slash command
         const { executeSlashCommands } = await import('../../../slash-commands.js');
+        if (getStmbChatIdentity() !== originChat) return;
         await executeSlashCommands('/creatememory');
     } catch (error) {
         console.error(i18n('autosummary.log.triggerError', 'STMemoryBooks: Error in auto-summary trigger check:'), error);
@@ -249,20 +254,10 @@ export async function handleAutoSummaryMessageReceived() {
  * @returns {Promise<void>}
  */
 export async function retryAutoSummaryAfterJobIdle() {
-    if (!autoSummarySkippedForProcessing) {
-        return;
-    }
-    if (isMemoryProcessing()) {
-        return;
-    }
-    if (autoSummarySkippedMarkersRef && autoSummarySkippedMarkersRef !== getSceneMarkers()) {
-        autoSummarySkippedForProcessing = false;
-        autoSummarySkippedMarkersRef = null;
-        return;
-    }
-
-    autoSummarySkippedForProcessing = false;
-    autoSummarySkippedMarkersRef = null;
+    if (!skippedAutoSummaryChat || isMemoryProcessing()) return;
+    const originChat = skippedAutoSummaryChat;
+    skippedAutoSummaryChat = null;
+    if (getStmbChatIdentity() !== originChat) return;
     await checkAutoSummaryTrigger();
 }
 

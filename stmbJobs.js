@@ -250,6 +250,15 @@ export function getStmbChatKey(chatRef = null) {
     return `fallback:${String(ref?.label || 'char-chatname').trim()}`;
 }
 
+export function getStmbChatIdentity() {
+    const context = getContext();
+    return JSON.stringify([
+        getStmbChatKey(),
+        context?.chatId ?? null,
+        context?.chatMetadata?.integrity ?? null,
+    ]);
+}
+
 function isSameChatRef(left, right) {
     if (!left || !right || left.type !== right.type) return false;
     if (left.type === 'group') {

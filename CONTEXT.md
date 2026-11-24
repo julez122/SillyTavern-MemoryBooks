@@ -23,6 +23,7 @@ This is a local modification of Aiko Hanasaki's SillyTavern-MemoryBooks, upstrea
 - `qa/live-status-results.json`: synthetic scene and real-provider output evidence; contains no credentials or personal chats.
 - `autocreate.js`, `autocreate.test.js`: auto-created chat lorebook binding and regression coverage for immediately updating its assignment indicators.
 - `lorebookNames.js` and `branchLorebooks.js` handle name collisions for new books and exact filename stems for branch copies. `memoryLorebookSave.js` verifies individual memory writes against the server and reconciles the editor cache.
+- `autosummary.js` checks the interval and saves the eligible range after lorebook validation. `stmbJobs.js` provides a scoped chat identity that survives a metadata refresh, shared by the trigger and the branch-copy wait in `index.js`.
 - `qa/lorebook-save-results.json`: live summary/Side Prompt preview-save investigation, binding-indicator verification, and profile-control test scope.
 - `locales.js`, `locales/*.json`, `resources/SidePromptTemplateLibrary.json`, `resources/prompts/side-prompts-*.json`: runtime translations and importable prompt packs.
 - `manifest.json`: loads generated `index.build.js` and `style.build.css`. `build.ts` uses Bun and externalizes SillyTavern imports.
@@ -47,6 +48,8 @@ Side Prompts are stored in the user's `user/files/stmb-side-prompts.json`, separ
 - Three pre-existing modifications in `bin/install-hooks.js`, `bin/postinstall.js`, and `hooks/pre-commit` must be preserved.
 
 ## 6. Current state
+
+2026-11-24 automatic memory follow-up on `custom-features` at `9d88685` plus local changes. The previous fix compared metadata object references across asynchronous lorebook checks. SillyTavern can replace that object while keeping the same chat active. The follow-up checks chat identity and integrity, reads the current markers after validation, and keeps the deferred check tied to the same chat. The Bun-built JavaScript and source map were synced to the supplied installation. Seven trigger regressions, nine lorebook-save cases, and all 219 extension tests passed. Chrome with the configured API opened the preview on a normal reply before the patch and on a new swipe after installation. The swipe saved a single entry in the bound book. See the [workspace validation report](../validation/memorybooks-auto-summary-popup/README.md) for scope, settings, and browser evidence.
 
 2026-11-22 duplicate-lorebook fix on `custom-features`. New names are trimmed after truncation and checked for same-label collisions. The queue, branch sources, and related lorebook lookups use existing names verbatim. Branch copying verifies and binds its own destination before a memory request proceeds. Single-book saves confirm the persisted entry before progress and editor refresh. Queued retries retain the approved draft and stable save ID until the write is confirmed. Existing duplicate books can be repaired by explicitly rebinding to the populated file.
 
