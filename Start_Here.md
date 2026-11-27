@@ -792,6 +792,8 @@ Think:
 
 Compaction shortens one existing Memory Books entry while preserving its important information.
 
+**Compact Entry** first generates a draft and opens a review popup. Choose **Save as new entry** to keep the original and save a separate compacted copy, or **Replace with Compacted Version** to overwrite the original content. You can also copy the draft or cancel. Both versions remain available for later compaction.
+
 Use it when:
 
 * A Clip entry has become too long

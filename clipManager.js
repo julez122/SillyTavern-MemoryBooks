@@ -36,6 +36,7 @@ import {
     DEFAULT_TOPICAL_CLIP_PROMPT_TEMPLATE,
 } from './clipPromptDefaults.js';
 import { stableHashString } from './clipReviewPolicy.js';
+import { createCompactionSaveId, saveCompactionDraft } from './compactionSave.js';
 
 export {
     DEFAULT_COMPACTION_PROMPT_TEMPLATE,
@@ -1167,6 +1168,7 @@ async function showCompactionPromptEditorPopup() {
 async function showCompactionRequestPopup(entry, originalContent, entryKind, options = {}) {
     const content = DOMPurify.sanitize(`
         <h3>${escapeHtml(tr('STMemoryBooks_Compaction_Title', 'Compaction'))}</h3>
+        <p class="stmb-compaction-explanation">${escapeHtml(tr('STMemoryBooks_Compaction_Explanation', 'Compact Entry generates a draft and opens a review popup. Your entry stays unchanged until you choose Save as new entry or Replace with Compacted Version.'))}</p>
         <div class="stmb-compact-review">
             ${buildCompactionProfileControl('stmb-compaction-request-profile-select')}
             <div id="stmb-compaction-prompt-buttons" class="buttons_block justifyCenter gap10px whitespacenowrap">
@@ -1203,6 +1205,7 @@ async function showCompactionRequestPopup(entry, originalContent, entryKind, opt
 
 export async function showCompactReviewPopup(lorebookName, lorebookData, entry, options = {}) {
     if (!entry || !lorebookName || !lorebookData) return false;
+    const sourceEntry = structuredClone(entry);
     const originalContent = options.pendingContent != null ? String(options.pendingContent) : String(entry.content || '');
     const entryKind = getCompactionEntryKind(entry);
     if (!entryKind) return false;
@@ -1239,18 +1242,61 @@ export async function showCompactReviewPopup(lorebookName, lorebookData, entry, 
             <div class="buttons_block gap10px">
                 <button id="stmb-copy-compacted" type="button" class="menu_button">${escapeHtml(tr('STMemoryBooks_Compaction_CopyDraft', 'Copy Compacted Draft'))}</button>
             </div>
+            <p class="stmb-compaction-save-help">${escapeHtml(tr('STMemoryBooks_Compaction_SaveHelp', 'Save as new entry keeps the original and its on/off state. The copy inherits its activation settings; you can toggle either version in the lorebook. Replace with Compacted Version overwrites the original content.'))}</p>
         </div>
     `);
 
+    let saved = false;
+    let saving = false;
+    const operationId = createCompactionSaveId();
     const popupOptions = {
         wide: true,
         large: true,
         allowVerticalScrolling: true,
         okButton: tr('STMemoryBooks_Compaction_Replace', 'Replace with Compacted Version'),
         cancelButton: tr('STMemoryBooks_Cancel', 'Cancel'),
+        customButtons: [{
+            text: tr('STMemoryBooks_Compaction_SaveAsNew', 'Save as new entry'),
+            result: POPUP_RESULT.CUSTOM1,
+            classes: ['stmb-compaction-save-new'],
+        }],
+        onClosing: async (review) => {
+            if (saving) return false;
+            if (review.result !== POPUP_RESULT.AFFIRMATIVE && review.result !== POPUP_RESULT.CUSTOM1) return true;
+            saving = true;
+            try {
+                const result = await saveCompactionDraft({
+                    lorebookName,
+                    sourceEntry,
+                    content: review.dlg?.querySelector('#stmb-compact-content')?.value || '',
+                    saveAsNew: review.result === POPUP_RESULT.CUSTOM1,
+                    operationId,
+                });
+                Object.assign(lorebookData, result.lorebookData);
+                if (shouldRefreshEditor()) {
+                    try {
+                        await Promise.resolve(reloadEditor(lorebookName));
+                    } catch (error) {
+                        console.warn(`${MODULE_NAME}: Compaction saved, but the editor did not refresh:`, error);
+                    }
+                }
+                toastr.success(result.created
+                    ? tr('STMemoryBooks_Compaction_SavedAsNew', 'Compacted content saved as a new entry. Original entry preserved.')
+                    : tr('STMemoryBooks_Clip_ReplaceSuccess', 'Entry content replaced.'), 'STMemoryBooks');
+                saved = true;
+                return true;
+            } catch (error) {
+                console.error(`${MODULE_NAME}: Could not save Compaction draft:`, error);
+                toastr.error(error?.message || tr('STMemoryBooks_Compaction_Failed', 'Compaction failed.'), 'STMemoryBooks');
+                return false;
+            } finally {
+                saving = false;
+            }
+        },
     };
     const popup = new Popup(content, POPUP_TYPE.TEXT, '', options.showGoBack ? withGoBackButton(popupOptions) : popupOptions);
     const showPromise = popup.show();
+    popup.dlg?.querySelector('.stmb-compaction-save-new')?.setAttribute('id', 'stmb-compaction-save-new');
     popup.dlg?.querySelector('#stmb-copy-compacted')?.addEventListener('click', async () => {
         try {
             await navigator.clipboard.writeText(popup.dlg?.querySelector('#stmb-compact-content')?.value || compacted);
@@ -1259,19 +1305,8 @@ export async function showCompactReviewPopup(lorebookName, lorebookData, entry, 
             toastr.error(tr('STMemoryBooks_CopyFailed', 'Copy failed'), 'STMemoryBooks');
         }
     });
-    const result = await showPromise;
-    if (result !== POPUP_RESULT.AFFIRMATIVE) return false;
-
-    const replacement = popup.dlg?.querySelector('#stmb-compact-content')?.value?.trim() || '';
-    if (!replacement) {
-        toastr.error(tr('STMemoryBooks_Compaction_Empty', 'Compaction returned empty content.'), 'STMemoryBooks');
-        return false;
-    }
-
-    entry.content = replacement;
-    await saveLorebook(lorebookName, lorebookData);
-    toastr.success(tr('STMemoryBooks_Clip_ReplaceSuccess', 'Entry content replaced.'), 'STMemoryBooks');
-    return true;
+    await showPromise;
+    return saved;
 }
 
 async function getDefaultCompactionLorebookName() {
@@ -1325,7 +1360,7 @@ function buildCompactionEntryRows(entries) {
         const entryKind = getCompactionEntryKind(entry);
         return `
         <tr data-entry-uid="${escapeHtml(String(entry.uid))}">
-            <td data-label="${entryLabel}">${escapeHtml(entry.comment || '')}</td>
+            <td data-label="${entryLabel}" class="stmb-compaction-entry-title-cell"><span class="stmb-compaction-entry-title">${escapeHtml(entry.comment || '')}</span></td>
             <td data-label="${typeLabel}">${escapeHtml(getCompactionEntryKindLabel(entryKind))}</td>
             <td data-label="${tokensLabel}">${estimateTokens(entry.content || '')}</td>
             <td data-label="${actionLabel}"><button type="button" class="menu_button stmb-review-entry-action whitespacenowrap"><i class="fa-solid fa-compress-alt stmb-review-entry-action-icon" aria-hidden="true"></i><span class="stmb-review-entry-action-label">${escapeHtml(tr('STMemoryBooks_Compaction_Button', 'Compact Entry'))}</span></button></td>
@@ -2503,6 +2538,7 @@ export async function showStmbEntryReviewPopup(options = {}) {
 
     const popup = new Popup(DOMPurify.sanitize(`
         <h3>${escapeHtml(tr('STMemoryBooks_Compaction_Title', 'Compaction'))}</h3>
+        <p class="stmb-compaction-explanation">${escapeHtml(tr('STMemoryBooks_Compaction_Explanation', 'Compact Entry generates a draft and opens a review popup. Your entry stays unchanged until you choose Save as new entry or Replace with Compacted Version.'))}</p>
         <div class="world_entry_form_control">
             <h4>${escapeHtml(tr('STMemoryBooks_Compaction_MemoryBook', 'Memory Book'))}</h4>
             <select id="stmb-compaction-lorebook-select" class="text_pole">

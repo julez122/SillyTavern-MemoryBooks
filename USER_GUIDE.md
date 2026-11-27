@@ -624,7 +624,7 @@ Not every Memory Books feature automatically distributes its result across the g
 | Clip                    | Saves to the selected or effective Memory Book only                  |
 | Topical Clip            | Operates on the selected Memory Book only                            |
 | Side Prompt             | Saves to its configured Memory Book or override only                 |
-| Compaction              | Replaces only the selected entry                                     |
+| Compaction              | Replaces the selected entry or saves a separate compacted copy        |
 | Regeneration            | Replaces only the entry being regenerated                            |
 | Manual lorebook editing | Changes only that specific entry                                     |
 | Manual deletion         | Deletes only the selected entry                                      |
@@ -1615,7 +1615,7 @@ Compaction helps when an STMB-managed lorebook entry is still useful, but has be
 
 Not sure whether you want this or Summary Consolidation? Use the short version above: **Compaction cleans up one entry. Consolidation combines several memories into a higher-level recap.**
 
-This is a **review first** tool. STMB shows you the original and the compacted draft before replacing anything.
+This is a **review first** tool. **Compact Entry** generates a draft and opens a review popup. STMB shows you the original and the editable compacted draft before you choose how to save it.
 
 ### What can be compacted?
 
@@ -1641,11 +1641,20 @@ It does not show ordinary lorebook entries that STMB does not manage.
    - Both show estimated token counts.
 8. Edit the compacted draft if needed.
 9. Choose one:
+   - **Save as new entry** to save a separate compacted copy in the same Memory Book and preserve the original.
    - **Replace with Compacted Version** to save the draft over the original entry.
    - **Copy Compacted Draft** to copy it without saving.
    - **Cancel** to leave the entry unchanged.
 
-STMB should never silently replace the original. If you do not click **Replace with Compacted Version**, the lorebook entry stays as it was.
+Generating or copying a draft does not save any lorebook changes. **Save as new entry** leaves the original's content, settings and on/off state unchanged. **Replace with Compacted Version** overwrites the selected entry's content.
+
+The new entry has its own UID and a distinct title ending in **(Compacted)**, or **(Compacted 2)** and so on when needed. Clips and Side Prompts keep their identifying marker at the end of the title. Both the original and already compacted entries remain visible in Compaction; long titles wrap on narrow screens.
+
+The copy inherits the original's activation settings and on/off state, keywords, character filters, placement, ordering and other lorebook settings. You can toggle either version in the lorebook; saving a copy does not automatically disable the original. If the original was active, both versions initially retain that active state.
+
+Memory copies keep their memory flag, scene range, chat provenance and summary tier/source references, so they remain usable as independent memory entries. They count as additional entries in normal memory counts and context selection. Native on/off controls govern lorebook activation; some STMB context lookups intentionally include disabled memories. Copies do not reuse the original's save ID, linked-copy ownership, parent-disable link or Side Prompt regeneration/rollback snapshot. Side Prompt runs continue to update their original configured title; a compacted copy is a separate entry.
+
+Compaction is a direct popup workflow and does not create a top-bar job. Its saves share the lorebook write lane used by jobs. If the original changes or is removed while you review a draft, saving stops and the draft stays available to copy. Failed or unconfirmed saves also leave the review open.
 
 ### Editing the Compaction Prompt
 

@@ -6,7 +6,7 @@
     "js": "index.build.js",
     "css": "style.build.css",
     "author": "Julia and Codex",
-    "version": "9.2.4",
+    "version": "9.2.5",
     "license": "AGPL-3.0",
     "homePage": "https://github.com/julez122/SillyTavern-MemoryBooks",
     "auto_update": true,

@@ -1,4 +1,4 @@
-# Memory Books neutral Status patch — Project Context and Handoff
+# Memory Books fork — Project Context and Handoff
 
 ## How to use this document
 
@@ -8,11 +8,13 @@ Update this document after every project change or file addition, including smal
 
 ## 1. Project overview
 
-This is a local modification of Aiko Hanasaki's SillyTavern-MemoryBooks, upstream commit `0e9bdf9`, version 9.2.3. It is a browser extension for chat summaries, tiered memories, lorebooks, and persistent Side Prompt trackers. The approved task replaces the Status tracker's romance/sexual-attraction factors and numerical relationship ladder with factual relationship descriptions, and replaces story suggestions with observations and unresolved questions. Other tracker and memory behavior must remain intact.
+This is Julia's `custom-features` fork of Aiko Hanasaki's SillyTavern-MemoryBooks, currently version 9.2.5. It is a browser extension for chat summaries, tiered memories, lorebooks, persistent Side Prompt trackers and entry compaction. Earlier work, originally based on upstream `0e9bdf9`, introduced neutral Status reports, exact lorebook filename handling and reliable automatic-memory triggering. Compaction now offers a separate saved copy while preserving the original. Other tracker and memory behavior must remain intact.
 
 ## 2. File and folder structure
 
 - `index.js`, `sidePrompts.js`: extension initialization, commands, Side Prompt assembly, provider calls, preview, queue, and persistence.
+- `clipManager.js`, `compactionSave.js`: Compaction draft review, independent copies with fresh IDs and collision-safe titles, and verified saves serialized with lorebook jobs. The new copy preserves activation/settings, memory range/tier and summary sources, but clears the original's linked-copy ownership, parent-disable link and Side Prompt rollback snapshot. Its `STMB_compaction` metadata records its source and a review-specific save ID.
+- `style.css` gives Compaction explanations compact sizing and full wrapping entry titles; `USER_GUIDE.md`, `Start_Here.md` and `readme.md` explain the two save actions and independent-copy behavior. Targeted regression checks, the isolated live-fixture preparation/check script and the report are under `../validation/memorybooks-compaction-copy/`.
 - `sidePromptsManager.js`, `sidePromptsPopup.js`: saved prompt documents and editor UI.
 - `relationshipPromptDefaults.js`: authoritative neutral Status instructions and six report sections in English and eleven other locales.
 - `relationshipPromptMigration.js`: exact field/block recognition and pure migration; detection of customized legacy wording requiring review.
@@ -31,7 +33,7 @@ This is a local modification of Aiko Hanasaki's SillyTavern-MemoryBooks, upstrea
 
 ## 3. Existing features
 
-Memory creation and consolidation, clipping, lorebook management, Side Prompt sets, manual/interval/after-memory execution, previews, regeneration, and rollback belong to upstream. Status is being changed to descriptive relationship dynamics, changes/evidence, trust/boundaries/communication, goals, observations/questions, and a factual summary. Romance remains reportable when supported by the story; no preferred relationship outcome is imposed.
+Memory creation and consolidation, clipping, lorebook management, Side Prompt sets, manual/interval/after-memory execution, previews, regeneration, and rollback belong to upstream. Status uses descriptive relationship dynamics, changes/evidence, trust/boundaries/communication, goals, observations/questions, and a factual summary. Romance remains reportable when supported by the story; no preferred relationship outcome is imposed. Compaction reviews offer **Save as new entry**, replacement, clipboard copying and cancellation; both original and compacted entries remain available for later compaction.
 
 ## 4. Important implementation details
 
@@ -43,11 +45,13 @@ Side Prompts are stored in the user's `user/files/stmb-side-prompts.json`, separ
 
 - Preserve all chats, characters, settings, lorebooks, snapshots, and unrelated extension behavior. Never use the global recreate-built-ins action for this patch.
 - Keep upstream copyright/license notices and identify local modifications. No SillyTavern core changes are authorized or needed.
-- New CSS rules require comments; no CSS change is currently needed.
-- The user approved implementation and live API testing on the already-running local instance. Keys must stay hidden. The supplied installation is clean; the user's personal custom prompts are not present.
-- Three pre-existing modifications in `bin/install-hooks.js`, `bin/postinstall.js`, and `hooks/pre-commit` must be preserved.
+- New CSS rules require comments. Compaction's new rules are scoped to explanations and wrapping titles; unrelated controls keep their existing styles.
+- The user approved implementation and live API testing on the already-running local instance. Keys must stay hidden. The earlier Status validation used supplied test prompts; it did not establish coverage of personal custom prompts.
+- Preserve the fork's behavior in `bin/install-hooks.js`, `bin/postinstall.js`, and `hooks/pre-commit`; these files are outside the Compaction change.
 
 ## 6. Current state
+
+2026-11-27 Compaction version 9.2.5 is built, installed and hash-verified in the paired SillyTavern-Custom. The first popup explains generation and draft review; the review adds **Save as new entry** beside replacement, copy and cancellation. Copies inherit activation/settings and preserve the original's content and on/off state. Both versions remain available, with wrapping titles. Compaction stays a direct review workflow; commits share jobs' lorebook write lane, re-read the exact book and confirm disk readback. Stale targets and unconfirmed writes keep the review open. All **219 existing tests and 43 focused checks** passed (27 new Compaction checks plus 16 earlier save/automatic-trigger regressions). Chrome used the configured OpenRouter model for memory, Clip and Side Prompt copies, cancellation, clipboard paste-back and edited replacement into a copy. At 360 x 642, a 226-character compacted title wrapped into nine complete lines without horizontal overflow. Native World Info showed all six QA entries before and after reload, with matching content/settings and all originals preserved. The top-bar Jobs drawer opened with no jobs created by Compaction; real write-lane coordination was exercised in module tests. All 48 pre-existing data hashes matched and original settings bytes were restored. The review tab is left on the six-entry QA Compaction list. See `../validation/memorybooks-compaction-copy/README.md` and its scripts/JSON/screenshots for evidence; physical-phone and unrelated live-job generation are outside this profile.
 
 2026-11-24 automatic memory follow-up on `custom-features` at `9d88685` plus local changes. The previous fix compared metadata object references across asynchronous lorebook checks. SillyTavern can replace that object while keeping the same chat active. The follow-up checks chat identity and integrity, reads the current markers after validation, and keeps the deferred check tied to the same chat. The Bun-built JavaScript and source map were synced to the supplied installation. Seven trigger regressions, nine lorebook-save cases, and all 219 extension tests passed. Chrome with the configured API opened the preview on a normal reply before the patch and on a new swipe after installation. The swipe saved a single entry in the bound book. See the [workspace validation report](../validation/memorybooks-auto-summary-popup/README.md) for scope, settings, and browser evidence.
 

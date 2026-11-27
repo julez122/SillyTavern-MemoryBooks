@@ -4,6 +4,8 @@
 
 - Removed hardcoded love/lust sludge and "Story Suggestions" that contaminated outputs by any model [⤷](https://github.com/aikohanasaki/SillyTavern-MemoryBooks/pull/72)
 - Deleted outdated user guides, different language userguides, locales and copyright notices stamped at the start of each file. [⤷](https://github.com/julez122/SillyTavern-MemoryBooks/commit/e523277e9fc230dfda2ca47aa56038b17cda6309)
+- Prevented lorebook duplication, entries not saving, entries showing up only after a SillyTavern reload and empty lorebook being bound to chats. New names are trimmed after truncation and checked for same-label collisions. [⤷](https://github.com/julez122/SillyTavern-MemoryBooks/commit/6098f7ccc3eda5122a6fbff98ee304f57c46f834)  [⤷](https://github.com/julez122/SillyTavern-MemoryBooks/commit/5b3ea9fb1a194dae07c830aba9851410c6859b0e)
+- Added save-as-copy option for compaction. Preserves original entries when saving compacted copies, with unique titles and inherited settings.
 
 ### Local modification: neutral relationship reports
 
@@ -20,6 +22,12 @@ Developer commands (from this folder): `node bin/update-relationship-prompts.js`
 ## 2026-11-22 duplicate-lorebook fix on `custom-features`
 
 New names are trimmed after truncation and checked for same-label collisions. The queue, branch sources, and related lorebook lookups use existing names verbatim. Branch copying verifies and binds its own destination before a memory request proceeds. Single-book saves confirm the persisted entry before progress and editor refresh. Queued retries retain the approved draft and stable save ID until the write is confirmed. Existing duplicate books can be repaired by explicitly rebinding to the populated file.
+
+## 2026-11-27 Compaction: save a separate copy
+
+**Compact Entry** generates a draft for review. The review offers **Save as new entry** alongside **Replace with Compacted Version**, **Copy Compacted Draft** and **Cancel**. A new copy receives its own UID and a collision-safe **(Compacted)** title while retaining activation settings, keywords, placement, filters and memory provenance. The original and its on/off state stay unchanged; toggle either version in the lorebook. Both remain available in Compaction, with wrapping titles on narrow screens.
+
+Copies clear source-specific save IDs, linked-copy ownership, parent-disable links and Side Prompt rollback snapshots. Saving shares the job system's lorebook write lane, verifies the persisted result, and retains the review on stale targets or save failures. Compaction itself remains a direct popup workflow.
 
 ---
 

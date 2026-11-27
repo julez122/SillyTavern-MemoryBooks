@@ -619,6 +619,42 @@ dialog.stmb-popup > div.popup-body > div.popup-content {
   box-sizing: border-box;
 }
 
+/* Explain Compaction's review and save choices without enlarging the popup controls. */
+.stmb-compaction-explanation,
+.stmb-compaction-save-help {
+  font-size: 10px;
+  line-height: 1.3;
+  margin: 10px 0 8px;
+  text-align: center;
+  opacity: 0.8;
+}
+
+/* Keep the complete entry title, including its Compacted suffix, readable at narrow widths. */
+.stmb-compaction-entry-title {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+#stmb-compaction-prompt-buttons {
+  border-bottom: 1px solid var(--SmartThemeBorderColor);
+  padding-bottom: 10px;
+}
+
+#stmb-edit-compaction-prompt {
+  min-width: 25px;
+  min-height: 25px;
+  margin-top: 10px;
+  font-size: 12px;
+}
+
+button#stmb-copy-compacted {
+  min-width: 25px;
+  min-height: 25px;
+  margin-top: 10px;
+  font-size: 12px;
+}
+
 .stmb-clip-textarea {
   min-height: 90px;
 }
@@ -666,9 +702,13 @@ dialog.stmb-popup > div.popup-body > div.popup-content {
 .stmb-review-entry-action {
   display: flex;
   align-items: center;
-  min-width: 9.5em;
+  min-width: fit-content;
   gap: 6px;
   white-space: nowrap;
+}
+
+.stmb-review-entry-action i {
+  font-size: 10px !important;
 }
 
 @media screen and (max-width: 600px) {
@@ -683,6 +723,8 @@ dialog.stmb-popup > div.popup-body > div.popup-content {
     display: block;
     width: 100%;
     box-sizing: border-box;
+    font-size: 12px;
+    margin-bottom: 5px;
   }
 
   .stmb-review-entries tr {
