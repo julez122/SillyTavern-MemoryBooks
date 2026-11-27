@@ -31,15 +31,15 @@ border-radius: 5px; padding: 0;">
         <div id="stmb-scene" class="padding10 marginBot10">
             <div class="marginBot5" data-i18n="STMemoryBooks_CurrentScene" style="font-size: 14px;font-weight: 600; letter-spacing: 1px; font-family: 'Inconsolata Custom', monospace;">Current Scene:</div>
             <div class="padding10 marginTop5 stmb-box">
-                <pre><code id="stmb-scene-block"><span data-i18n="STMemoryBooks_Start" style="font-weight: bold;color: var(--SmartThemeQuoteColor);">Start</span>:<span data-i18n="STMemoryBooks_Message">Message</span> #{{sceneData.sceneStart}} ({{sceneData.startSpeaker}})
+                <pre><code id="stmb-scene-block"><span data-i18n="STMemoryBooks_Start" style="font-weight: bold;color: var(--SmartThemeBodyColor);">Start</span><span style="font-weight: bold;color: var(--SmartThemeBodyColor);">: </span><span data-i18n="STMemoryBooks_Message" style="font-weight: bold; color: var(--SmartThemeEmColor)">Message</span><span style="font-weight: bold; color: var(--SmartThemeEmColor);"> #{{sceneData.sceneStart}}</span><span style="font-weight: bold; color: var(--SmartThemeEmColor);"> ({{sceneData.startSpeaker}})</span>
 {{sceneData.startExcerpt}}
 
-<span data-i18n="STMemoryBooks_End" style="font-weight: bold;color: var(--SmartThemeQuoteColor);">End</span>:<span data-i18n="STMemoryBooks_Message">Message</span> #{{sceneData.sceneEnd}} ({{sceneData.endSpeaker}})
+<span data-i18n="STMemoryBooks_End" style="font-weight: bold;color: var(--SmartThemeBodyColor);">End</span><span style="font-weight: bold;color: var(--SmartThemeBodyColor);">: </span><span data-i18n="STMemoryBooks_Message" style="font-weight: bold; color: var(--SmartThemeEmColor)">Message</span><span style="font-weight: bold; color: var(--SmartThemeEmColor);"> #{{sceneData.sceneEnd}}</span><span style="font-weight: bold; color: var(--SmartThemeEmColor);"> ({{sceneData.endSpeaker}})</span>
 {{sceneData.endExcerpt}}
 
-<span data-i18n="STMemoryBooks_Messages" style="font-weight: bold;color: var(--SmartThemeQuoteColor);">Messages</span>: {{sceneData.messageCount}} | <span data-i18n="STMemoryBooks_EstimatedTokens" style="font-weight: bold;color: var(--SmartThemeQuoteColor);">Estimated tokens</span>: {{sceneData.estimatedTokens}}</code></pre>
+<span data-i18n="STMemoryBooks_Messages" style="font-weight: bold;color: var(--SmartThemeBodyColor);">Messages</span><span style="font-weight: bold;color: var(--SmartThemeBodyColor);">: </span><span style="font-style: italic; color: var(--SmartThemeEmColor);">{{sceneData.messageCount}}</span> | <span data-i18n="STMemoryBooks_EstimatedTokens" style="font-weight: bold;color: var(--SmartThemeBodyColor);">Estimated tokens</span><span style="font-weight: bold;color: var(--SmartThemeBodyColor);">: </span><span style="font-style: italic; color: var(--SmartThemeEmColor);">{{sceneData.estimatedTokens}}</span></code></pre>
                 {{#if sceneData.hasMostlyHiddenMessages}}
-                <small class="warning" style="font-weight: bold;color: var(--SmartThemeQuoteColor);">⚠️ <span data-i18n="STMemoryBooks_MostlyHiddenSceneWarning">More than 50% of the messages in this scene are hidden. Please ensure that the scene selection is correct.</span></small>
+                <small class="warning" style="color: var(--SmartThemeUnderlineColor); display: block;">⚠️ <span data-i18n="STMemoryBooks_MostlyHiddenSceneWarning" style="font-size: 10px; color: var(--SmartThemeUnderlineColor); font-weight: 600;">More than 50% of the messages in this scene are hidden. Please ensure that the scene selection is correct.</span></small>
                 {{/if}}
             </div>
         </div>
@@ -50,15 +50,15 @@ border-radius: 5px; padding: 0;">
         {{/if}}
 
         {{#if hasHighestMemoryProcessed}}
-        <div id="stmb-memory-status" class="info-block">
-            <span>📊 <span data-i18n="STMemoryBooks_MemoryStatus">Memory Status</span>: 
-                {{#if highestMemoryProcessedManuallySet}}<span data-i18n="STMemoryBooks_LastProcessedManuallySet">last processed message manually set to</span> #{{highestMemoryProcessed}}.
-                {{else}}<span data-i18n="STMemoryBooks_ProcessedUpTo">Processed up to message</span> #{{highestMemoryProcessed}}.
+        <div id="stmb-memory-status" class="info-block" style="border: 1.5px dashed var(--SmartThemeShadowColor); width: fit-content; margin: 1em auto;">
+            <span style="font-size: 12px;">📊 <span data-i18n="STMemoryBooks_MemoryStatus" style="font-weight: 700; font-size: 12px;">Memory Status</span><span style="font-size: 12px; font-weight: 600;">: </span>
+                {{#if highestMemoryProcessedManuallySet}}<span data-i18n="STMemoryBooks_LastProcessedManuallySet" style="font-size: 12px; font-style: italic;">last processed message manually set to</span> #{{highestMemoryProcessed}}.
+                {{else}}<span data-i18n="STMemoryBooks_ProcessedUpTo" style="font-size: 12px; font-style: italic;">Processed up to message</span> #{{highestMemoryProcessed}}.
             {{/if}}</span>
         </div>
         {{else}}
-        <div id="stmb-memory-status" class="info-block">
-            <span>📊 <span data-i18n="STMemoryBooks_MemoryStatus">Memory Status</span>: <span data-i18n="STMemoryBooks_NoMemoriesProcessed">No memories have been processed for this chat yet</span></span>
+        <div id="stmb-memory-status" class="info-block" style="border: 1.5px dashed var(--SmartThemeShadowColor); width: fit-content; margin: 1em auto;">
+            <span style="font-size: 12px;">📊 <span data-i18n="STMemoryBooks_MemoryStatus" style="font-weight: 700; font-size: 12px;">Memory Status</span><span style="font-size: 12px; font-weight: 600;">: </span><span data-i18n="STMemoryBooks_NoMemoriesProcessed" style="font-size: 12px; font-style: italic;">No memories have been processed for this chat yet.</span></span>
             <br />
             <small data-i18n="STMemoryBooks_AutoSummaryNote" style="font-size: 10px; line-height: 1.45; display: block; margin-top: 5px;">Please note that Auto-Summary requires you to "prime" every chat with at least one manual memory. After that, summaries will be made automatically.</small>
         </div>
