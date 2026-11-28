@@ -1,6 +1,6 @@
 :root {
   --boundary-divider: rgb(132 214 162); /* Color for memory boundary divider */
-  --valid-point: rgb(141, 226, 203); /* Color for valid selection points of the message action buttons */
+  --valid-point: rgb(141 226 203); /* Color for valid selection points of the message action buttons */
   --color-black: #000000;
 }
 
@@ -591,10 +591,7 @@ p.stmb-help-drawer-copy {
   flex-wrap: wrap !important;
   align-items: center;
   justify-content: center;
-  gap: 0px;
-  border-top: 1px solid var(--SmartThemeShadowColor);
-  padding-top: 5px;
-  margin-top: 0 !important;
+  gap: 10px;
 }
 
 /* Remove the default margin to remove the empty space above the popup controls */
