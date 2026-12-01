@@ -1,13 +1,23 @@
 # 📕 Memory Books
 
+This is my personal fork of aikohanasakis [Memory Books](https://github.com/aikohanasaki/SillyTavern-MemoryBooks) extension.
+
+---
+
 ## `custom-features` branch changes
 
-- Removed hardcoded love/lust sludge and "Story Suggestions" that contaminated outputs by any model [⤷](https://github.com/aikohanasaki/SillyTavern-MemoryBooks/pull/72)
-- Deleted outdated user guides, different language userguides, locales and copyright notices stamped at the start of each file. [⤷](https://github.com/julez122/SillyTavern-MemoryBooks/commit/e523277e9fc230dfda2ca47aa56038b17cda6309)
-- Prevented lorebook duplication, entries not saving, entries showing up only after a SillyTavern reload and empty lorebook being bound to chats. New names are trimmed after truncation and checked for same-label collisions. [⤷](https://github.com/julez122/SillyTavern-MemoryBooks/commit/6098f7ccc3eda5122a6fbff98ee304f57c46f834)  [⤷](https://github.com/julez122/SillyTavern-MemoryBooks/commit/5b3ea9fb1a194dae07c830aba9851410c6859b0e)
-- Added save-as-copy option for compaction. Preserves original entries when saving compacted copies, with unique titles and inherited settings.
+**Among various CSS fixes, the following features of the extension were fixed, removed, added or changed:**
 
-### Local modification: neutral relationship reports
+- **Fix and removal:** Removed hardcoded love/lust sludge and "Story Suggestions" that contaminated outputs by any model. [⤷](https://github.com/julez122/SillyTavern-MemoryBooks/commit/ce9d1bcfa216160ff5e8309a8ca6cb2c9ba07a77) , [⤷](https://github.com/aikohanasaki/SillyTavern-MemoryBooks/pull/72)
+- **Removal** Deleted outdated user guides, different language userguides, locales and copyright notices stamped at the start of each file. [⤷](https://github.com/julez122/SillyTavern-MemoryBooks/commit/e523277e9fc230dfda2ca47aa56038b17cda6309)
+- **Fix:** Prevented lorebook duplication, entries not saving, entries showing up only after a SillyTavern reload and empty lorebook being bound to chats. New names are trimmed after truncation and checked for same-label collisions. [⤷](https://github.com/julez122/SillyTavern-MemoryBooks/commit/6098f7ccc3eda5122a6fbff98ee304f57c46f834) , [⤷](https://github.com/julez122/SillyTavern-MemoryBooks/commit/5b3ea9fb1a194dae07c830aba9851410c6859b0e)
+- **Change:** Added save-as-copy option for compaction. Preserves original entries when saving compacted copies, with unique titles and inherited settings. [⤷](https://github.com/julez122/SillyTavern-MemoryBooks/commit/5ffff2415fec38b7a68f3324e4176bd19f2a2fd0)
+
+---
+
+### Modification Details
+
+#### Local modification: neutral relationship reports
 
 This copy modifies upstream 9.2.3's **Status** Side Prompt. It describes any relationship using established facts, each participant's perspective, changes and evidence, trust/boundaries/communication, goals, and unresolved questions. It has no attraction factors or numerical relationship ladder, and does not suggest future plot developments. Romance or sexuality is included only when established in the supplied story. Other Memory Books features are unchanged.
 
@@ -19,11 +29,11 @@ Install the patched extension files, including **index.build.js**, then reload S
 
 Developer commands (from this folder): `node bin/update-relationship-prompts.js` synchronizes neutral translations/packs and the legacy recognition hashes; `node --experimental-vm-modules --test` runs tests; `bun run build.ts` rebuilds the files loaded by SillyTavern. Historical wording exists only in migration recognition and regression fixtures, not in active generation defaults. See [CONTEXT.md](CONTEXT.md) for patch architecture and verification status.
 
-## 2026-11-22 duplicate-lorebook fix on `custom-features`
+#### 2026-11-22 duplicate-lorebook fix on `custom-features`
 
 New names are trimmed after truncation and checked for same-label collisions. The queue, branch sources, and related lorebook lookups use existing names verbatim. Branch copying verifies and binds its own destination before a memory request proceeds. Single-book saves confirm the persisted entry before progress and editor refresh. Queued retries retain the approved draft and stable save ID until the write is confirmed. Existing duplicate books can be repaired by explicitly rebinding to the populated file.
 
-## 2026-11-27 Compaction: save a separate copy
+#### 2026-11-27 Compaction: save a separate copy
 
 **Compact Entry** generates a draft for review. The review offers **Save as new entry** alongside **Replace with Compacted Version**, **Copy Compacted Draft** and **Cancel**. A new copy receives its own UID and a collision-safe **(Compacted)** title while retaining activation settings, keywords, placement, filters and memory provenance. The original and its on/off state stay unchanged; toggle either version in the lorebook. Both remain available in Compaction, with wrapping titles on narrow screens.
 

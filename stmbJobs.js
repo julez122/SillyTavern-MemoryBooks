@@ -745,6 +745,7 @@ function getStateToneClass(job = {}) {
     if (state === 'completed') return 'stmb-jobs-tone-completed';
     if (state === 'failed' || state === 'blocked' || state === 'canceled') return 'stmb-jobs-tone-failed';
     if (state === 'awaiting_approval' || state === 'needs_review') return 'stmb-jobs-tone-awaiting';
+    if (state === 'queued') return 'stmb-jobs-tone-queued';
     if (ACTIVE_STATES.has(state)) return 'stmb-jobs-tone-running';
     return '';
 }

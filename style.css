@@ -1,7 +1,18 @@
 :root {
-  --boundary-divider: rgb(132 214 162); /* Color for memory boundary divider */
-  --valid-point: rgb(141 226 203); /* Color for valid selection points of the message action buttons */
+  --boundary-divider: rgb(
+    132,
+    214,
+    162
+  ); /* Color for memory boundary divider */
+  --valid-point: rgb(
+    141,
+    226,
+    203
+  ); /* Color for valid selection points of the message action buttons */
   --color-black: #000000;
+  --book-color: #b89071; /* Color for the book icon in the extension drawer and top info bar */
+  --book-badge-color: #896a59; /* Color for the book badge in the top info bar */
+  --book-badge-text-color: #ffffff; /* Color for the text on the book badge in the top info bar */
 }
 
 /* --- CORE BUTTON STYLES --- */
@@ -204,7 +215,7 @@
 
 /* The item in the magic wand extension overlay menu; colors the icon and the text */
 #stmb-menu-item > * {
-  color:#b89071
+  color: var(--book-color);
 }
 
 #stmb-menu-item:hover,
@@ -788,7 +799,8 @@ textarea#stmb-compaction-prompt-template {
   align-items: stretch;
   gap: 4px;
   padding: 12px;
-  border: 1.5px solid var(--SmartThemeBorderColor);
+  margin-top: -1px;
+  border: 1px solid color-mix(in srgb, var(--book-color) 50%, transparent);
   background-color: rgba(22, 22, 22, 0.3);
   backdrop-filter: blur(var(--SmartThemeBlurStrength));
   -webkit-backdrop-filter: blur(var(--SmartThemeBlurStrength));
@@ -802,12 +814,23 @@ textarea#stmb-compaction-prompt-template {
   display: flex;
 }
 
+#extensionTopBar:has(+ #top_chat_stmb_jobs.visible) {
+  border-bottom-color: transparent !important;
+}
+
 .stmb-jobs-topbar {
+  color: var(--book-color);
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   line-height: 1;
+}
+
+.stmb-jobs-topbar:hover,
+.stmb-jobs-topbar:active,
+.stmb-jobs-topbar[aria-expanded="true"] {
+  filter: brightness(1.3);
 }
 
 .stmb-jobs-badge {
@@ -819,15 +842,17 @@ textarea#stmb-compaction-prompt-template {
   border-radius: 999px;
   align-items: center;
   justify-content: center;
-  background: var(--SmartThemeQuoteColor, #4f8cff);
-  color: rgb(255, 255, 255);
-  font-size: 5px;
+  background: var(--book-badge-color, #896a59);
+  color: var(--book-badge-text-color, #ffffff);
+  font-family: "Noto Sans";
+  font-size: 7px;
   font-weight: 700;
-  line-height: 1;
+  line-height: 1.5;
 }
 
 .stmb-jobs-badge.stmb-jobs-badge-failed {
-  background: var(--SmartThemeRedColor, #ff6b6b);
+  background: var(--SmartThemeRedColor, #e64a4a);
+  color: var(--color-black);
 }
 
 .stmb-jobs-panel-header,
@@ -900,6 +925,9 @@ button.menu_button.stmb-jobs-row-action.interactable {
   min-height: 21px;
   height: 21px;
   align-self: baseline;
+  color: currentColor;
+  border-color: currentColor;
+  background: color-mix(in srgb, currentcolor 5%, transparent) !important;
 }
 
 .stmb-jobs-empty {
@@ -939,7 +967,7 @@ button.menu_button.stmb-jobs-row-action.interactable {
 }
 
 .stmb-jobs-row-error {
-  color: var(--SmartThemeRedColor, #ff6b6b);
+  color: var(--SmartThemeRedColor, #ff2d2d);
   font-size: 9px;
   text-align: start;
   margin-top: 5px;
@@ -966,22 +994,27 @@ button.menu_button.stmb-jobs-row-action.interactable {
 }
 
 .stmb-jobs-tone-running {
-  color: var(--SmartThemeQuoteColor, #4f8cff);
+  color: var(--book-color, #4f8cff);
+  border-color: color-mix(in srgb, currentColor 28%, transparent);
+}
+
+.stmb-jobs-tone-queued {
+  color: var(--book-badge-color, #896a59);
   border-color: color-mix(in srgb, currentColor 28%, transparent);
 }
 
 .stmb-jobs-tone-awaiting {
-  color: var(--SmartThemeEmColor, #f0c36d);
+  color: #e49d19;
   border-color: color-mix(in srgb, currentColor 28%, transparent);
 }
 
 .stmb-jobs-tone-completed {
-  color: var(--SmartThemeGreenColor, #64c27b);
+  color: var(--SmartThemeGreenColor, #8ddca0);
   border-color: color-mix(in srgb, currentColor 22%, transparent);
 }
 
 .stmb-jobs-tone-failed {
-  color: var(--SmartThemeRedColor, #ff6b6b);
+  color: var(--SmartThemeRedColor, #e64a4a);
   border-color: color-mix(in srgb, currentColor 22%, transparent);
 }
 
@@ -1073,6 +1106,7 @@ small.opacity50p {
   margin-bottom: 5px;
 }
 
+/* Increase the height of various textareas on small screens */
 @media (max-width: 700px) {
   #stmb-pm-edit-prompt,
   #stmb-apm-edit-prompt {
@@ -1084,5 +1118,9 @@ small.opacity50p {
   }
   #stmb-sp-edit-response-format {
     height: 75dvh;
+  }
+
+  textarea#stmb-preview-content {
+    field-sizing: content;
   }
 }
