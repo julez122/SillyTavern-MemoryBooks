@@ -817,6 +817,18 @@ textarea#stmb-compaction-prompt-template {
   border-top-color: transparent;
 }
 
+@media (min-width: 1280px) {
+  #top_chat_stmb_jobs {
+    margin-top: 0px;
+    margin-right: 6px;
+    margin-left: 2px;
+    border-top: 1px solid
+      color-mix(in srgb, var(--stmb-book-color) 50%, transparent);
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+  }
+}
+
 #top_chat_stmb_jobs.visible {
   display: flex;
 }
