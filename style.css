@@ -1,18 +1,25 @@
+/* --- CSS VARIABLES --- */
+
 :root {
-  --boundary-divider: rgb(
-    132,
-    214,
-    162
-  ); /* Color for memory boundary divider */
-  --valid-point: rgb(
-    141,
-    226,
-    203
-  ); /* Color for valid selection points of the message action buttons */
+  /* Base black color */
   --color-black: #000000;
-  --book-color: #b89071; /* Color for the book icon in the extension drawer and top info bar */
-  --book-badge-color: #896a59; /* Color for the book badge in the top info bar */
-  --book-badge-text-color: #ffffff; /* Color for the text on the book badge in the top info bar */
+
+  /* Color for memory boundary divider */
+  --stmb-boundary-divider: #84d6a2;
+  /* Color for valid selection points of the message action buttons */
+  --stmb-valid-point: #8de2cb;
+
+  /* Color for the book icon in the extension drawer and top info bar */
+  --stmb-book-color: #b89071;
+  /* Color for the book badge in the top info bar */
+  --stmb-book-badge-color: #896a59;
+  /* Color for the text on the book badge in the top info bar */
+  --stmb-book-badge-text-color: #ffffff;
+
+  /* Color for the text on the failed book badge in the top info bar */
+  --stmb-book-badge-failed-text-color: #000000;
+  /* Color for the failed book badge and failed rows in the top info bar */
+  --stmb-failed-color: #e64a4a;
 }
 
 /* --- CORE BUTTON STYLES --- */
@@ -57,9 +64,9 @@
 /* --- VALID SELECTION POINTS --- */
 .mes_stmb_start.valid-start-point,
 .mes_stmb_end.valid-end-point {
-  background-color: var(--valid-point);
+  background-color: var(--stmb-valid-point, #8de2cb);
   color: var(--color-black);
-  border-color: var(--valid-point);
+  border-color: var(--stmb-valid-point, #8de2cb);
   filter: grayscale(0);
   animation: stmb-pulse 2s infinite;
 }
@@ -145,7 +152,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  color: var(--boundary-divider);
+  color: var(--stmb-boundary-divider, #84d6a2);
   font-size: calc(var(--mainFontSize) * 0.79);
   font-weight: 700;
   text-transform: uppercase;
@@ -161,7 +168,7 @@
 .stmb_memory_boundary_divider::after {
   content: "";
   flex: 1 1 auto;
-  border-top: 2px dashed var(--boundary-divider);
+  border-top: 2px dashed var(--stmb-boundary-divider, #84d6a2);
   opacity: 0.8;
 }
 
@@ -215,7 +222,7 @@
 
 /* The item in the magic wand extension overlay menu; colors the icon and the text */
 #stmb-menu-item > * {
-  color: var(--book-color);
+  color: var(--stmb-book-color);
 }
 
 #stmb-menu-item:hover,
@@ -800,7 +807,7 @@ textarea#stmb-compaction-prompt-template {
   gap: 4px;
   padding: 12px;
   margin-top: -1px;
-  border: 1px solid color-mix(in srgb, var(--book-color) 50%, transparent);
+  border: 1px solid color-mix(in srgb, var(--stmb-book-color) 50%, transparent);
   background-color: rgba(22, 22, 22, 0.3);
   backdrop-filter: blur(var(--SmartThemeBlurStrength));
   -webkit-backdrop-filter: blur(var(--SmartThemeBlurStrength));
@@ -819,7 +826,7 @@ textarea#stmb-compaction-prompt-template {
 }
 
 .stmb-jobs-topbar {
-  color: var(--book-color);
+  color: var(--stmb-book-color);
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -842,8 +849,8 @@ textarea#stmb-compaction-prompt-template {
   border-radius: 999px;
   align-items: center;
   justify-content: center;
-  background: var(--book-badge-color, #896a59);
-  color: var(--book-badge-text-color, #ffffff);
+  background: var(--stmb-book-badge-color, #896a59);
+  color: var(--stmb-book-badge-text-color, #ffffff);
   font-family: "Noto Sans";
   font-size: 7px;
   font-weight: 700;
@@ -851,8 +858,8 @@ textarea#stmb-compaction-prompt-template {
 }
 
 .stmb-jobs-badge.stmb-jobs-badge-failed {
-  background: var(--SmartThemeRedColor, #e64a4a);
-  color: var(--color-black);
+  background: var(--stmb-failed-color, #e64a4a);
+  color: var(--stmb-book-badge-failed-text-color, var(--color-black));
 }
 
 .stmb-jobs-panel-header,
@@ -967,7 +974,7 @@ button.menu_button.stmb-jobs-row-action.interactable {
 }
 
 .stmb-jobs-row-error {
-  color: var(--SmartThemeRedColor, #ff2d2d);
+  color: var(--stmb-failed-color, #e64a4a);
   font-size: 9px;
   text-align: start;
   margin-top: 5px;
@@ -994,12 +1001,12 @@ button.menu_button.stmb-jobs-row-action.interactable {
 }
 
 .stmb-jobs-tone-running {
-  color: var(--book-color, #4f8cff);
+  color: var(--stmb-book-color, #4f8cff);
   border-color: color-mix(in srgb, currentColor 28%, transparent);
 }
 
 .stmb-jobs-tone-queued {
-  color: var(--book-badge-color, #896a59);
+  color: var(--stmb-book-badge-color, #896a59);
   border-color: color-mix(in srgb, currentColor 28%, transparent);
 }
 
@@ -1014,7 +1021,7 @@ button.menu_button.stmb-jobs-row-action.interactable {
 }
 
 .stmb-jobs-tone-failed {
-  color: var(--SmartThemeRedColor, #e64a4a);
+  color: var(--stmb-failed-color, #e64a4a);
   border-color: color-mix(in srgb, currentColor 22%, transparent);
 }
 
