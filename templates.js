@@ -50,17 +50,17 @@ border-radius: 5px; padding: 0;">
         {{/if}}
 
         {{#if hasHighestMemoryProcessed}}
-        <div id="stmb-memory-status" class="info-block" style="border: 1.5px dashed var(--SmartThemeShadowColor); width: fit-content; margin: 1em auto;">
+        <div id="stmb-memory-status" class="info-block" style="border: 1.5px dashed var(--SmartThemeShadowColor); width: fit-content; margin: 1em auto; border-radius: 9px; background-color: rgb(27 27 27);">
             <span style="font-size: 12px;">📊 <span data-i18n="STMemoryBooks_MemoryStatus" style="font-weight: 700; font-size: 12px;">Memory Status</span><span style="font-size: 12px; font-weight: 600;">: </span>
                 {{#if highestMemoryProcessedManuallySet}}<span data-i18n="STMemoryBooks_LastProcessedManuallySet" style="font-size: 12px; font-style: italic;">last processed message manually set to</span> #{{highestMemoryProcessed}}.
                 {{else}}<span data-i18n="STMemoryBooks_ProcessedUpTo" style="font-size: 12px; font-style: italic;">Processed up to message</span> #{{highestMemoryProcessed}}.
             {{/if}}</span>
         </div>
         {{else}}
-        <div id="stmb-memory-status" class="info-block" style="border: 1.5px dashed var(--SmartThemeShadowColor); width: fit-content; margin: 1em auto;">
+        <div id="stmb-memory-status" class="info-block" style="border: 1.5px dashed var(--SmartThemeShadowColor); width: fit-content; margin: 1em auto; border-radius: 9px; background-color: rgba(125, 125, 125, 0.04);">
             <span style="font-size: 12px;">📊 <span data-i18n="STMemoryBooks_MemoryStatus" style="font-weight: 700; font-size: 12px;">Memory Status</span><span style="font-size: 12px; font-weight: 600;">: </span><span data-i18n="STMemoryBooks_NoMemoriesProcessed" style="font-size: 12px; font-style: italic;">No memories have been processed for this chat yet.</span></span>
             <br />
-            <small data-i18n="STMemoryBooks_AutoSummaryNote" style="font-size: 10px; line-height: 1.45; display: block; margin-top: 5px;">Please note that Auto-Summary requires you to "prime" every chat with at least one manual memory. After that, summaries will be made automatically.</small>
+            <small data-i18n="STMemoryBooks_AutoSummaryNote" style="font-size: 9px; line-height: 1.45; display: block; margin-top: 5px;">Please note that Auto-Summary requires you to "prime" every chat with at least one manual memory. After that, summaries will be made automatically.</small>
         </div>
         {{/if}}
 
@@ -89,9 +89,9 @@ border-radius: 5px; padding: 0;">
             </div>
 
             <div id="stmb-automatic-info" class="marginTop5" style="display: {{#if manualModeEnabled}}none{{else}}block{{/if}}; margin-top: 8px !important;">
-                <small class="opacity50p">
+                <small class="opacity50p" style="outline: 0.8px dashed var(--SmartThemeShadowColor); opacity: 0.85; padding: 5px 5px; border-radius: 9px; font-style: italic; backdrop-filter: brightness(1.3);">
                     {{#if chatBoundLorebookName}}
-                        <span data-i18n="STMemoryBooks_UsingChatBound">Using chat-bound lorebook</span> "{{chatBoundLorebookName}}"
+                        <span data-i18n="STMemoryBooks_UsingChatBound" style="font-size: 12px;">Using chat-bound lorebook</span> <span style="font-size: 12px; font-style: italic; font-weight: bold;"> "{{chatBoundLorebookName}}"</span>
                     {{else}}
                         <span data-i18n="STMemoryBooks_NoChatBound">No chat-bound lorebook. Memories will require lorebook selection.</span>
                     {{/if}}
@@ -193,7 +193,7 @@ border-radius: 5px; padding: 0;">
 
         <h4 class="stmb-section-title" data-i18n="STMemoryBooks_promptManagerButtons" style="margin-bottom: 3px !important; margin-top: 20px !important;">Settings</h4>
 
-        <div class="info-block" style="margin-top: 0; padding-top: 5px;">
+        <div class="info-block" style="margin-top: 0; padding-top: 5px; border-left: none !important;">
             <div class="buttons_block marginTop5 justifyCenter gap10px whitespacenowrap" id="stmb-prompt-manager-buttons">
                 <!-- prompt manager buttons will be dynamically inserted here -->
             </div>
@@ -621,7 +621,7 @@ export const advancedOptionsTemplate = Handlebars.compile(`
 export const memoryPreviewTemplate = Handlebars.compile(`
     <h3 data-i18n="STMemoryBooks_MemoryPreview">📖 Memory Preview</h3>
     <div class="world_entry_form_control">
-        <small class="marginBot10" data-i18n="STMemoryBooks_MemoryPreviewDesc">Review the generated memory below. You can edit the content while preserving the structure.</small>
+        <small class="marginBot10" data-i18n="STMemoryBooks_MemoryPreviewDesc" style="font-size: 10px;">Review the generated memory below. You can edit the content while preserving the structure.</small>
     </div>
 
     <div class="world_entry_form_control">
@@ -650,8 +650,8 @@ export const memoryPreviewTemplate = Handlebars.compile(`
     <div class="world_entry_form_control">
         <h4 data-i18n="STMemoryBooks_SceneInformation">Scene Information:</h4>
         <div class="padding10 marginBot10 stmb-box">
-            <div class="fontsize90p"><span data-i18n="STMemoryBooks_Messages">Messages</span>: {{#if sceneStart}}{{sceneStart}}{{else}}?{{/if}}-{{#if sceneEnd}}{{sceneEnd}}{{else}}?{{/if}} ({{#if messageCount}}{{messageCount}}{{else}}?{{/if}} <span data-i18n="STMemoryBooks_Total">total</span>)</div>
-            <div class="fontsize90p"><span data-i18n="STMemoryBooks_Profile">Profile</span>: {{#if profileName}}{{profileName}}{{else}}<span data-i18n="STMemoryBooks_UnknownProfile">Unknown Profile</span>{{/if}}</div>
+            <div class="fontsize90p" style="font-size: 12px;"><span data-i18n="STMemoryBooks_Messages" style="font-weight:bold;">Messages</span>: {{#if sceneStart}}{{sceneStart}}{{else}}?{{/if}}-{{#if sceneEnd}}{{sceneEnd}}{{else}}?{{/if}} (<span style="font-style: italic;">{{#if messageCount}}{{messageCount}}{{else}}?{{/if}}</span><span data-i18n="STMemoryBooks_Total" style="font-style: italic;"> total</span>)</div>
+            <div class="fontsize90p" style="font-size: 12px;"><span data-i18n="STMemoryBooks_Profile" style="font-weight:bold;">Profile</span>: {{#if profileName}}<span style="font-style:italic;">{{profileName}}</span>{{else}}<span data-i18n="STMemoryBooks_UnknownProfile" style="font-style:italic;">Unknown Profile</span>{{/if}}</div>
         </div>
     </div>
 `);

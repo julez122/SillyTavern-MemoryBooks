@@ -13,7 +13,7 @@ export const summaryPromptsTableTemplate = Handlebars.compile(`
         <tr data-preset-key="{{key}}" style="cursor: pointer; border-bottom: 1px solid var(--SmartThemeBorderColor);">
           <td style="padding: 8px;">
             <span class="stmb-preset-name">{{displayName}}</span>
-            <span class="stmb-inline-actions" style="float: right; display: inline-flex; gap: 10px;">
+            <span class="stmb-inline-actions" style="float: none; display: block; opacity: 0.7; margin-top: 5px;">
               <button class="stmb-action stmb-action-edit" title="Edit" aria-label="Edit" data-i18n="[title]STMemoryBooks_Edit;[aria-label]STMemoryBooks_Edit" style="background:none;border:none;cursor:pointer;">
                 <i class="fa-solid fa-pen"></i>
               </button>

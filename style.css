@@ -1,13 +1,22 @@
-/* --- CSS VARIABLES --- */
+/* * * * * * * * * * * * * CSS VARIABLES * * * * * * * * * * * * */
 
 :root {
   /* Base black color */
   --color-black: #000000;
+  /* Base white color */
+  --color-white: #ffffff;
 
   /* Color for memory boundary divider */
   --stmb-boundary-divider: #84d6a2;
+
   /* Color for valid selection points of the message action buttons */
   --stmb-valid-point: #8de2cb;
+
+  /* Background color for the boundary button */
+  --stmb-boundary-button-bg: rgba(0, 0, 0, 0.2);
+
+  /* Color for The Top Info bar background */
+  --stmb-jobs-bg: rgba(22, 22, 22, 0.3);
 
   /* Color for the book icon in the extension drawer and top info bar */
   --stmb-book-color: #b89071;
@@ -15,12 +24,18 @@
   --stmb-book-badge-color: #896a59;
   /* Color for the text on the book badge in the top info bar */
   --stmb-book-badge-text-color: #ffffff;
-
   /* Color for the text on the failed book badge in the top info bar */
   --stmb-book-badge-failed-text-color: #000000;
+
   /* Color for the failed book badge and failed rows in the top info bar */
   --stmb-failed-color: #e64a4a;
+  /* Color for the completed rows in the top info bar */
+  --stmb-completed-color: #8ddca0;
+  /* Color for the awaiting rows in the top info bar */
+  --stmb-awaiting-color: #f3af7a;
 }
+
+/* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
 
 /* --- CORE BUTTON STYLES --- */
 
@@ -28,7 +43,7 @@
 .mes_stmb_start,
 .mes_stmb_end {
   color: var(--SmartThemeBodyColor);
-  background-color: var(--black60a);
+  background-color: var(--black60a, rgba(0, 0, 0, 0.6));
   border: 0.5px solid var(--SmartThemeBodyColor);
   border-radius: 5px;
   padding: 3px 5px;
@@ -50,7 +65,7 @@
 .mes .mes_stmb_start.on,
 .mes .mes_stmb_end.on {
   background-color: var(--SmartThemeUnderlineColor) !important;
-  color: var(--color-black) !important;
+  color: var(--color-black, #000000) !important;
   border-color: var(--SmartThemeUnderlineColor) !important;
   filter: grayscale(0) !important;
   font-weight: bold;
@@ -65,7 +80,7 @@
 .mes_stmb_start.valid-start-point,
 .mes_stmb_end.valid-end-point {
   background-color: var(--stmb-valid-point, #8de2cb);
-  color: var(--color-black);
+  color: var(--color-black, #000000);
   border-color: var(--stmb-valid-point, #8de2cb);
   filter: grayscale(0);
   animation: stmb-pulse 2s infinite;
@@ -183,7 +198,7 @@
   padding: 0;
   border-radius: 999px;
   border: 1px solid var(--SmartThemeBorderColor);
-  background-color: rgba(0, 0, 0, 0.2);
+  background-color: var(--stmb-boundary-button-bg, rgba(0, 0, 0, 0.2));
   color: var(--SmartThemeShadowColor);
   box-shadow: 0px 0px 4px 0px var(--SmartThemeShadowColor);
   cursor: grab;
@@ -222,7 +237,7 @@
 
 /* The item in the magic wand extension overlay menu; colors the icon and the text */
 #stmb-menu-item > * {
-  color: var(--stmb-book-color);
+  color: var(--stmb-book-color, #b89071);
 }
 
 #stmb-menu-item:hover,
@@ -478,11 +493,11 @@ p.stmb-help-drawer-copy {
 #stmb-scene {
   background: color-mix(
     in srgb,
-    var(--SmartThemeBodyColor, #dcdcd2) 20%,
+    var(--SmartThemeBodyColor) 20%,
     transparent 80%
   );
   border: 1px solid
-    color-mix(in srgb, var(--SmartThemeBodyColor, #dcdcd2) 30%, transparent 70%);
+    color-mix(in srgb, var(--SmartThemeBodyColor) 30%, transparent 70%);
   border-radius: 6px;
   padding: 12px;
   margin: 10px 0;
@@ -528,10 +543,8 @@ p.stmb-help-drawer-copy {
     45deg,
     transparent,
     transparent 10px,
-    color-mix(in srgb, var(--SmartThemeBodyColor, #dcdcd2) 10%, transparent 90%)
-      10px,
-    color-mix(in srgb, var(--SmartThemeBodyColor, #dcdcd2) 10%, transparent 90%)
-      20px
+    color-mix(in srgb, var(--SmartThemeBodyColor) 10%, transparent 90%) 10px,
+    color-mix(in srgb, var(--SmartThemeBodyColor) 10%, transparent 90%) 20px
   );
   animation: stmb-processing 1s linear infinite;
 }
@@ -808,7 +821,7 @@ textarea#stmb-compaction-prompt-template {
   padding: 12px;
   margin-top: -1px;
   border: 1px solid color-mix(in srgb, var(--stmb-book-color) 50%, transparent);
-  background-color: rgba(22, 22, 22, 0.3);
+  background-color: var(--stmb-jobs-bg, rgba(22, 22, 22, 0.3));
   backdrop-filter: blur(var(--SmartThemeBlurStrength));
   -webkit-backdrop-filter: blur(var(--SmartThemeBlurStrength));
   font-size: calc(var(--mainFontSize) * 0.9);
@@ -862,7 +875,7 @@ textarea#stmb-compaction-prompt-template {
   align-items: center;
   justify-content: center;
   background: var(--stmb-book-badge-color, #896a59);
-  color: var(--stmb-book-badge-text-color, #ffffff);
+  color: var(--stmb-book-badge-text-color, var(--color-white, #ffffff));
   font-family: "Noto Sans";
   font-size: 7px;
   font-weight: 700;
@@ -871,7 +884,7 @@ textarea#stmb-compaction-prompt-template {
 
 .stmb-jobs-badge.stmb-jobs-badge-failed {
   background: var(--stmb-failed-color, #e64a4a);
-  color: var(--stmb-book-badge-failed-text-color, var(--color-black));
+  color: var(--stmb-book-badge-failed-text-color, var(--color-black, #000000));
 }
 
 .stmb-jobs-panel-header,
@@ -928,7 +941,7 @@ textarea#stmb-compaction-prompt-template {
   padding: 10px;
   border-radius: 8px;
   border: 1px solid transparent;
-  background: rgba(22, 22, 22, 0.3);
+  background: var(--stmb-jobs-row-bg, rgba(22, 22, 22, 0.3));
 }
 
 .stmb-jobs-row-actions {
@@ -999,7 +1012,11 @@ button.menu_button.stmb-jobs-row-action.interactable {
 
 .stmb-jobs-row[data-action="open-approval"]:hover,
 .stmb-jobs-row[data-action="open-approval"]:focus-visible {
-  background: color-mix(in srgb, currentColor 10%, rgba(22, 22, 22, 0.3));
+  background: color-mix(
+    in srgb,
+    currentColor 10%,
+    var(--stmb-jobs-row-bg, rgba(22, 22, 22, 0.3))
+  );
 }
 
 .stmb-jobs-action-link {
@@ -1013,7 +1030,7 @@ button.menu_button.stmb-jobs-row-action.interactable {
 }
 
 .stmb-jobs-tone-running {
-  color: var(--stmb-book-color, #4f8cff);
+  color: var(--stmb-book-color, #b89071);
   border-color: color-mix(in srgb, currentColor 28%, transparent);
 }
 
@@ -1023,12 +1040,12 @@ button.menu_button.stmb-jobs-row-action.interactable {
 }
 
 .stmb-jobs-tone-awaiting {
-  color: #e49d19;
+  color: var(--stmb-awaiting-color, #f3af7a);
   border-color: color-mix(in srgb, currentColor 28%, transparent);
 }
 
 .stmb-jobs-tone-completed {
-  color: var(--SmartThemeGreenColor, #8ddca0);
+  color: var(--stmb-completed-color, #8ddca0);
   border-color: color-mix(in srgb, currentColor 22%, transparent);
 }
 
@@ -1093,18 +1110,14 @@ span.wi-entry-content-counters > .stmb-regenerate-entry > i {
 .stmb-regeneration-linked-warning {
   margin: 0.75rem 0;
   padding: 0.75rem;
-  border: 1px solid var(--SmartThemeEmColor, #f0c36d);
+  border: 1px solid var(--SmartThemeEmColor);
   border-radius: 6px;
-  background: color-mix(
-    in srgb,
-    var(--SmartThemeEmColor, #f0c36d) 12%,
-    transparent
-  );
+  background: color-mix(in srgb, var(--SmartThemeEmColor) 12%, transparent);
 }
 
 .stmb-setting-focus-highlight {
   border-radius: 6px;
-  outline: 2px solid var(--SmartThemeQuoteColor, #4f8cff);
+  outline: 2px solid var(--SmartThemeQuoteColor);
   outline-offset: 4px;
 }
 
@@ -1140,6 +1153,23 @@ small.opacity50p {
   }
 
   textarea#stmb-preview-content {
-    field-sizing: content;
+    min-height: 90dvh;
+    margin-block: 15px;
+    font-size: 12px;
+  }
+
+  input#stmb-preview-title {
+    margin-block: 10px;
+    font-size: 12px;
+  }
+
+  input#stmb-preview-keywords {
+    font-size: 12px;
+  }
+
+  button#stmb-sp-new-set {
+    margin-bottom: 10px;
+    font-size: 12px;
+    min-height: 25px;
   }
 }

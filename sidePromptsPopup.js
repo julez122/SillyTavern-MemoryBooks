@@ -586,7 +586,7 @@ function renderAfterMemorySetMode(sets) {
                     ${options}
                 </select>
             </label>
-            <small class="opacity70p">${escapeHtml(translate('Inherit uses the matching solo or group default. You can explicitly use individually-enabled side prompts or select a specific set for this chat.', 'STMemoryBooks_SidePromptSetModeHelp'))}</small>
+            <small class="opacity70p" style="font-size: 10px;">${escapeHtml(translate('Inherit uses the matching solo or group default. You can explicitly use individually-enabled side prompts or select a specific set for this chat.', 'STMemoryBooks_SidePromptSetModeHelp'))}</small>
         </div>
     `;
 }
@@ -609,7 +609,7 @@ function renderSetsList(sets) {
     return `
         <div class="world_entry_form_control">
             <h4>${escapeHtml(translate('Side Prompt Sets', 'STMemoryBooks_SidePromptSets'))}</h4>
-            <small class="opacity70p">${escapeHtml(translate('Sets define which side prompts run instead of individually-enabled after-memory side prompts when a chat selects that set.', 'STMemoryBooks_SidePromptSetsHelp'))}</small>
+            <small class="opacity70p" style="font-size: 10px;">${escapeHtml(translate('Sets define which side prompts run instead of individually-enabled after-memory side prompts when a chat selects that set.', 'STMemoryBooks_SidePromptSetsHelp'))}</small>
             <div style="max-height: 220px; overflow-y: auto; margin-top: 8px;">
                 <table style="width: 100%; border-collapse: collapse;">
                     <thead>
@@ -620,7 +620,7 @@ function renderSetsList(sets) {
                         </tr>
                     </thead>
                     <tbody>
-                        ${rows || `<tr><td colspan="3"><div class="opacity50p">${escapeHtml(translate('No side prompt sets available', 'STMemoryBooks_NoSidePromptSetsAvailable'))}</div></td></tr>`}
+                        ${rows || `<tr><td colspan="3"><div class="opacity50p" style="font-size: 12px; margin-top: 5px; font-style: italic;">${escapeHtml(translate('No side prompt sets available', 'STMemoryBooks_NoSidePromptSetsAvailable'))}</div></td></tr>`}
                     </tbody>
                 </table>
             </div>
@@ -1622,7 +1622,7 @@ export async function showSidePromptsPopup() {
         content += '<div class="world_entry_form_control">';
         content += `<label for="stmb-sp-max-concurrent"><h4>${escapeHtml(translate('How many concurrent prompts to run at once', 'STMemoryBooks_SidePrompts_MaxConcurrentLabel'))}</h4></label>`;
         content += '<input type="number" id="stmb-sp-max-concurrent" class="text_pole" min="1" max="10" step="1" value="2">';
-        content += `<small class="opacity70p">${escapeHtml(translate('Range 1–10. Defaults to 2.', 'STMemoryBooks_SidePrompts_MaxConcurrentHelp'))}</small>`;
+        content += `<small class="opacity70p" style="font-size: 10px;">${escapeHtml(translate('Range 1–10. Defaults to 2.', 'STMemoryBooks_SidePrompts_MaxConcurrentHelp'))}</small>`;
         content += '</div>';
 
         // List container
@@ -1630,11 +1630,11 @@ export async function showSidePromptsPopup() {
 
         // Action buttons
         content += '<div class="buttons_block justifyCenter gap10px whitespacenowrap">';
-        content += `<button id="stmb-sp-new" class="menu_button whitespacenowrap">${escapeHtml(translate('New', 'STMemoryBooks_SidePrompts_New'))}</button>`;
-        content += `<button id="stmb-sp-review-entries" class="menu_button whitespacenowrap">${escapeHtml(translate('Compact / Review', 'STMemoryBooks_Clip_CompactReview'))}</button>`;
-        content += `<button id="stmb-sp-export" class="menu_button whitespacenowrap">${escapeHtml(translate('Export JSON', 'STMemoryBooks_SidePrompts_ExportJSON'))}</button>`;
-        content += `<button id="stmb-sp-import" class="menu_button whitespacenowrap">${escapeHtml(translate('Import JSON', 'STMemoryBooks_SidePrompts_ImportJSON'))}</button>`;
-        content += `<button id="stmb-sp-recreate-builtins" class="menu_button whitespacenowrap">${escapeHtml(translate('♻️ Recreate Built-in Side Prompts', 'STMemoryBooks_SidePrompts_RecreateBuiltIns'))}</button>`;
+        content += `<button id="stmb-sp-new" class="menu_button whitespacenowrap" style="min-height: 25px;min-width: 25px;font-size: 12px; height: 25px;">${escapeHtml(translate('New', 'STMemoryBooks_SidePrompts_New'))}</button>`;
+        content += `<button id="stmb-sp-review-entries" class="menu_button whitespacenowrap" style="min-height: 25px;min-width: 25px;font-size: 12px; height: 25px;">${escapeHtml(translate('Compact / Review', 'STMemoryBooks_Clip_CompactReview'))}</button>`;
+        content += `<button id="stmb-sp-export" class="menu_button whitespacenowrap" style="min-height: 25px;min-width: 25px;font-size: 12px; height: 25px;">${escapeHtml(translate('Export JSON', 'STMemoryBooks_SidePrompts_ExportJSON'))}</button>`;
+        content += `<button id="stmb-sp-import" class="menu_button whitespacenowrap" style="min-height: 25px;min-width: 25px;font-size: 12px; height: 25px;">${escapeHtml(translate('Import JSON', 'STMemoryBooks_SidePrompts_ImportJSON'))}</button>`;
+        content += `<button id="stmb-sp-recreate-builtins" class="menu_button whitespacenowrap" style="min-height: 25px;min-width: 25px;font-size: 12px; height: 25px;">${escapeHtml(translate('♻️ Recreate Built-in Side Prompts', 'STMemoryBooks_SidePrompts_RecreateBuiltIns'))}</button>`;
         content += '</div>';
 
         // Hidden file input for import

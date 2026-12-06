@@ -322,10 +322,10 @@ export async function showContextSettingsPopup() {
     const content = DOMPurify.sanitize(`
         <h3>${escapeHtml(translate('Context Settings', 'STMemoryBooks_ContextSettings_Title'))}</h3>
         <div id="stmb-context-settings-content"></div>
-        <div class="buttons_block justifyCenter gap10px whitespacenowrap">
-            <button id="stmb-context-new" class="menu_button whitespacenowrap">${escapeHtml(translate('New', 'STMemoryBooks_SidePrompts_New'))}</button>
-            <button id="stmb-context-export" class="menu_button whitespacenowrap">${escapeHtml(translate('Export JSON', 'STMemoryBooks_SidePrompts_ExportJSON'))}</button>
-            <button id="stmb-context-import" class="menu_button whitespacenowrap">${escapeHtml(translate('Import JSON', 'STMemoryBooks_SidePrompts_ImportJSON'))}</button>
+        <div class="buttons_block justifyCenter gap10px whitespacenowrap" style="margin-top: 15px;">
+            <button id="stmb-context-new" class="menu_button whitespacenowrap" style="min-height: 25px;min-width: 25px;font-size: 12px; height: 25px;">${escapeHtml(translate('New', 'STMemoryBooks_SidePrompts_New'))}</button>
+            <button id="stmb-context-export" class="menu_button whitespacenowrap" style="min-height: 25px;min-width: 25px;font-size: 12px; height: 25px;">${escapeHtml(translate('Export JSON', 'STMemoryBooks_SidePrompts_ExportJSON'))}</button>
+            <button id="stmb-context-import" class="menu_button whitespacenowrap" style="min-height: 25px;min-width: 25px;font-size: 12px; height: 25px;">${escapeHtml(translate('Import JSON', 'STMemoryBooks_SidePrompts_ImportJSON'))}</button>
         </div>
         <input type="file" id="stmb-context-import-file" accept=".json" style="display:none;">
     `);

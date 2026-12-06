@@ -7994,19 +7994,19 @@ async function showPromptManagerPopup() {
     content +=
       '<div class="buttons_block justifyCenter gap10px whitespacenowrap">';
     content +=
-      '<button id="stmb-pm-new" class="menu_button whitespacenowrap" data-i18n="STMemoryBooks_PromptManager_New">➕ New Preset</button>';
+      '<button id="stmb-pm-new" class="menu_button whitespacenowrap" data-i18n="STMemoryBooks_PromptManager_New" style="min-height: 25px;min-width: 25px;font-size: 12px; height: 25px;">➕ New Preset</button>';
     content +=
-      '<button id="stmb-pm-export" class="menu_button whitespacenowrap" data-i18n="STMemoryBooks_PromptManager_Export">📤 Export JSON</button>';
+      '<button id="stmb-pm-export" class="menu_button whitespacenowrap" data-i18n="STMemoryBooks_PromptManager_Export" style="min-height: 25px;min-width: 25px;font-size: 12px; height: 25px;">📤 Export JSON</button>';
     content +=
-      '<button id="stmb-pm-import" class="menu_button whitespacenowrap" data-i18n="STMemoryBooks_PromptManager_Import">📥 Import JSON</button>';
+      '<button id="stmb-pm-import" class="menu_button whitespacenowrap" data-i18n="STMemoryBooks_PromptManager_Import" style="min-height: 25px;min-width: 25px;font-size: 12px; height: 25px;">📥 Import JSON</button>';
     content +=
-      '<button id="stmb-pm-recreate-builtins" class="menu_button whitespacenowrap" data-i18n="STMemoryBooks_PromptManager_RecreateBuiltins">♻️ Recreate Built-in Prompts</button>';
+      '<button id="stmb-pm-recreate-builtins" class="menu_button whitespacenowrap" data-i18n="STMemoryBooks_PromptManager_RecreateBuiltins" style="min-height: 25px;min-width: 25px;font-size: 12px; height: 25px;">♻️ Recreate Built-in Prompts</button>';
     content +=
-      '<button id="stmb-pm-apply" class="menu_button whitespacenowrap" disabled data-i18n="STMemoryBooks_PromptManager_ApplyToProfile">✅ Apply to Selected Profile</button>';
+      '<button id="stmb-pm-apply" class="menu_button whitespacenowrap" disabled data-i18n="STMemoryBooks_PromptManager_ApplyToProfile" style="min-height: 25px;min-width: 25px;font-size: 12px; height: 25px;">✅ Apply to Selected Profile</button>';
     content += "</div>";
 
     // Hint re: prompting
-    content += `<small>${translate('💡 When creating a new prompt, copy one of the other built-in prompts and then amend it. Don\'t change the "respond with JSON" instructions, 📕Memory Books uses that to process the returned result from the AI.', "STMemoryBooks_PromptManager_Hint")}</small>`;
+    content += `<small style="font-size: 10px; display: block; margin-block: 10px;">${translate('💡 When creating a new prompt, copy one of the other built-in prompts and then amend it. Don\'t change the "respond with JSON" instructions. Memory Books uses that to process the returned result from the AI.', "STMemoryBooks_PromptManager_Hint")}</small>`;
 
     // Hidden file input for import
     content +=
@@ -8658,13 +8658,13 @@ async function showArcPromptManagerPopup() {
     content +=
       '<div class="buttons_block justifyCenter gap10px whitespacenowrap">';
     content +=
-      '<button id="stmb-apm-new" class="menu_button whitespacenowrap" data-i18n="STMemoryBooks_ArcPromptManager_New">➕ New Consolidation Preset</button>';
+      '<button id="stmb-apm-new" class="menu_button whitespacenowrap" data-i18n="STMemoryBooks_ArcPromptManager_New" style="min-height: 25px; min-width: 25px; font-size: 12px; height: 25px;">➕ New Consolidation Preset</button>';
     content +=
-      '<button id="stmb-apm-export" class="menu_button whitespacenowrap" data-i18n="STMemoryBooks_ArcPromptManager_Export">📤 Export JSON</button>';
+      '<button id="stmb-apm-export" class="menu_button whitespacenowrap" data-i18n="STMemoryBooks_ArcPromptManager_Export" style="min-height: 25px; min-width: 25px; font-size: 12px; height: 25px;">📤 Export JSON</button>';
     content +=
-      '<button id="stmb-apm-import" class="menu_button whitespacenowrap" data-i18n="STMemoryBooks_ArcPromptManager_Import">📥 Import JSON</button>';
+      '<button id="stmb-apm-import" class="menu_button whitespacenowrap" data-i18n="STMemoryBooks_ArcPromptManager_Import" style="min-height: 25px; min-width: 25px; font-size: 12px; height: 25px;">📥 Import JSON</button>';
     content +=
-      '<button id="stmb-apm-recreate-builtins" class="menu_button whitespacenowrap" data-i18n="STMemoryBooks_ArcPromptManager_RecreateBuiltins">♻️ Recreate Built-in Consolidation Prompts</button>';
+      '<button id="stmb-apm-recreate-builtins" class="menu_button whitespacenowrap" data-i18n="STMemoryBooks_ArcPromptManager_RecreateBuiltins" style="min-height: 25px; min-width: 25px; font-size: 12px; height: 25px;">♻️ Recreate Built-in Consolidation Prompts</button>';
     content += "</div>";
 
     // Hidden file input for import
