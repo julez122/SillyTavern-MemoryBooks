@@ -491,13 +491,8 @@ p.stmb-help-drawer-copy {
 
 #stmb-profile-summary,
 #stmb-scene {
-  background: color-mix(
-    in srgb,
-    var(--SmartThemeBodyColor) 20%,
-    transparent 80%
-  );
-  border: 1px solid
-    color-mix(in srgb, var(--SmartThemeBodyColor) 30%, transparent 70%);
+  background: color-mix(in srgb, var(--SmartThemeBodyColor) 20%, transparent 80%);
+  border: 1px solid color-mix(in srgb, var(--SmartThemeBodyColor) 30%, transparent 70%);
   border-radius: 6px;
   padding: 12px;
   margin: 10px 0;
@@ -835,8 +830,7 @@ textarea#stmb-compaction-prompt-template {
     margin-top: 0px;
     margin-right: 6px;
     margin-left: 2px;
-    border-top: 1px solid
-      color-mix(in srgb, var(--stmb-book-color) 50%, transparent);
+    border-top: 1px solid color-mix(in srgb, var(--stmb-book-color) 50%, transparent);
     border-top-left-radius: 6px;
     border-top-right-radius: 6px;
   }
@@ -1012,11 +1006,7 @@ button.menu_button.stmb-jobs-row-action.interactable {
 
 .stmb-jobs-row[data-action="open-approval"]:hover,
 .stmb-jobs-row[data-action="open-approval"]:focus-visible {
-  background: color-mix(
-    in srgb,
-    currentColor 10%,
-    var(--stmb-jobs-row-bg, rgba(22, 22, 22, 0.3))
-  );
+  background: color-mix(in srgb, currentColor 10%, var(--stmb-jobs-row-bg, rgba(22, 22, 22, 0.3)));
 }
 
 .stmb-jobs-action-link {
