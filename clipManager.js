@@ -502,7 +502,7 @@ function buildClipModalHtml(selectedText, clipEntries) {
                 </div>
                 <label id="stmb-clip-keywords-row">
                     <h4>${escapeHtml(tr('STMemoryBooks_Clip_Keywords', 'Keywords'))}</h4>
-                    <input id="stmb-clip-keywords" class="text_pole" type="text" />
+                    <textarea id="stmb-clip-keywords" class="text_pole stmb-keywords" rows="3"></textarea>
                 </label>
             </div>
             <div class="world_entry_form_control">
@@ -1984,7 +1984,7 @@ function buildTopicalClipPopupHtml(defaultLorebookName) {
             </label>
             <label class="world_entry_form_control">
                 <h4>${escapeHtml(tr('STMemoryBooks_TopicalClip_Keywords', 'Keywords'))}</h4>
-                <input id="stmb-topical-clip-keywords" class="text_pole" type="text" />
+                <textarea id="stmb-topical-clip-keywords" class="text_pole stmb-keywords" rows="3"></textarea>
                 <small class="opacity70p">${escapeHtml(tr('STMemoryBooks_TopicalClip_KeywordsHelp', 'Saving updates this entry’s activation keywords. Empty keywords are filled from Topic.'))}</small>
             </label>
             <label class="world_entry_form_control">

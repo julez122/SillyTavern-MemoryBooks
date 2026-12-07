@@ -851,7 +851,7 @@ export async function showRegenerationReviewPopup({
       ? ''
       : `
             <label for="stmb-regeneration-keywords">${escapeReviewValue(translate('Keywords', 'STMemoryBooks_Regeneration_Keywords'))}</label>
-            <input id="stmb-regeneration-keywords" class="text_pole" value="${escapeReviewValue(afterKeywords)}">`;
+            <textarea id="stmb-regeneration-keywords" class="text_pole stmb-keywords" rows="3">${escapeReviewValue(afterKeywords)}</textarea>`;
     const content = DOMPurify.sanitize(`
       <div class="stmb-regeneration-review">
         <p>${escapeReviewValue(translate('Review the original and regenerated entry. Approval is required before anything is overwritten.', 'STMemoryBooks_Regeneration_ReviewDescription'))}</p>
@@ -864,7 +864,7 @@ export async function showRegenerationReviewPopup({
             <label>${escapeReviewValue(translate('Content', 'STMemoryBooks_Regeneration_Content'))}</label>
             <textarea class="text_pole stmb-regeneration-content" readonly>${escapeReviewValue(originalEntry?.content)}</textarea>
             <label>${escapeReviewValue(translate('Keywords', 'STMemoryBooks_Regeneration_Keywords'))}</label>
-            <input class="text_pole" value="${escapeReviewValue(originalKeywords)}" readonly>
+            <textarea class="text_pole stmb-keywords" readonly rows="3">${escapeReviewValue(originalKeywords)}</textarea>
           </section>
           <section class="stmb-regeneration-column">
             <h3>${escapeReviewValue(translate('After', 'STMemoryBooks_Regeneration_After'))}</h3>

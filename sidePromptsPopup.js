@@ -963,7 +963,7 @@ async function openEditTemplate(parentPopup, key) {
                 <label for="stmb-sp-edit-lb-entry-keywords">
                     <h5 style="margin: 8px 0 4px 0;">${escapeHtml(translate('Lorebook Entry Keywords', 'STMemoryBooks_LorebookEntryKeywords'))}</h5>
                     <small class="opacity70p">${escapeHtml(translate('Optional. If filled in, these keywords are applied to the upserted lorebook entry. You may only use macros already present in Prompt or Response Format.', 'STMemoryBooks_LorebookEntryKeywordsHelp'))}</small>
-                    <input type="text" id="stmb-sp-edit-lb-entry-keywords" class="text_pole" value="${escapeHtml(lbEntryKeywords)}" placeholder="${escapeHtml(translate('Optional comma-separated keywords', 'STMemoryBooks_LorebookEntryKeywordsPlaceholder'))}" title="${escapeHtml(translate('You can only use ST standard macros or macros already defined in Prompt or Response Format.', 'STMemoryBooks_LorebookEntryKeywordsTooltip'))}">
+                    <textarea id="stmb-sp-edit-lb-entry-keywords" class="text_pole stmb-keywords" placeholder="${escapeHtml(translate('Optional comma-separated keywords', 'STMemoryBooks_LorebookEntryKeywordsPlaceholder'))}" title="${escapeHtml(translate('You can only use ST standard macros or macros already defined in Prompt or Response Format.', 'STMemoryBooks_LorebookEntryKeywordsTooltip'))}" rows="3">${escapeHtml(lbEntryKeywords)}</textarea>
                 </label>
             </div>
             <div class="world_entry_form_control">
@@ -1293,7 +1293,7 @@ async function openNewTemplate(parentPopup) {
             <small class="opacity70p">${escapeHtml(translate('Optional. Standard ST macros and required runtime macros are resolved here, and STMB still appends (STMB SidePrompt).', 'STMemoryBooks_LorebookEntryTitleOverrideHelp'))}</small>
             <label for="stmb-sp-new-lb-entry-keywords">
                 <h4 style="margin: 8px 0 4px 0;">${escapeHtml(translate('Lorebook Entry Keywords', 'STMemoryBooks_LorebookEntryKeywords'))}</h4>
-                <input type="text" id="stmb-sp-new-lb-entry-keywords" class="text_pole" placeholder="${escapeHtml(translate('Optional comma-separated keywords', 'STMemoryBooks_LorebookEntryKeywordsPlaceholder'))}" title="${escapeHtml(translate('You can only use ST standard macros or macros already defined in Prompt or Response Format.', 'STMemoryBooks_LorebookEntryKeywordsTooltip'))}">
+                <textarea id="stmb-sp-new-lb-entry-keywords" class="text_pole stmb-keywords" placeholder="${escapeHtml(translate('Optional comma-separated keywords', 'STMemoryBooks_LorebookEntryKeywordsPlaceholder'))}" title="${escapeHtml(translate('You can only use ST standard macros or macros already defined in Prompt or Response Format.', 'STMemoryBooks_LorebookEntryKeywordsTooltip'))}" rows="3"></textarea>
             </label>
             <small class="opacity70p">${escapeHtml(translate('Optional. If filled in, these keywords are applied to the upserted lorebook entry. You may only use macros already present in Prompt or Response Format.', 'STMemoryBooks_LorebookEntryKeywordsHelp'))}</small>
             <div class="flex-container" style="gap:12px; flex-wrap: wrap;">
@@ -1608,7 +1608,7 @@ export async function showSidePromptsPopup() {
     try {
         let content = '<h3 data-i18n="STMemoryBooks_SidePrompts_Title">🎡 Trackers & Side Prompts</h3>';
         content += '<div class="world_entry_form_control">';
-        content += '<p class="opacity70p" data-i18n="STMemoryBooks_SidePrompts_Desc">Create and manage side prompts for trackers and other behind-the-scenes functions.</p>';
+        content += '<p class="opacity70p" data-i18n="STMemoryBooks_SidePrompts_Desc" style="font-size: 10px;">Create and manage side prompts for trackers and other behind-the-scenes functions.</p>';
         content += '</div>';
 
         content += '<div id="stmb-sp-set-controls"></div>';

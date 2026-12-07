@@ -7,27 +7,27 @@ export const sidePromptsTableTemplate = Handlebars.compile(`
       <th style="text-align:center; border-bottom: 2px solid var(--SmartThemeBorderColor);
     padding-bottom: 5px;" data-i18n="STMemoryBooks_Name">Name</th>
       <th style="width: 240px; text-align: center; transform: translateX(-3px); border-bottom: 2px solid var(--SmartThemeBorderColor); padding-bottom: 5px;" data-i18n="STMemoryBooks_Triggers">Triggers</th>
-      <th style="width: 190px; text-align:start; transform: translateX(10px); border-bottom: 2px solid var(--SmartThemeBorderColor); padding-bottom: 5px;" data-i18n="STMemoryBooks_Actions">Actions</th>
+      <th style="width: 190px; text-align:center; transform: translateX(10px); border-bottom: 2px solid var(--SmartThemeBorderColor); padding-bottom: 5px;" data-i18n="STMemoryBooks_Actions">Actions</th>
     </tr>
   </thead>
   <tbody>
     {{#if items}}
       {{#each items}}
         <tr data-tpl-key="{{key}}" style="cursor: pointer; border-bottom: 1px solid var(--SmartThemeBorderColor);">
-          <td style="padding: 8px; font-weight: bold; border-right: 1px solid var(--SmartThemeBorderColor);">{{name}}</td>
-          <td style="padding: 8px;">
+          <td style="padding: 8px; font-weight: bold; border-right: 0.5px solid var(--SmartThemeBorderColor);">{{name}}</td>
+          <td style="padding: 8px; border-right: 0.5px solid var(--SmartThemeBorderColor);">
               {{#if badges}}
                 {{#each badges}}
-                  <span class="badge" style="margin-right:6px; font-style: italic;">{{this}}</span>
+                  <span class="badge" style="margin-right:6px; font-style: italic; font-size: smaller;">{{this}}</span>
                 {{/each}}
               {{else}}
-                <span class="opacity50p" data-i18n="STMemoryBooks_None" style="font-style: italic;">None</span>
+                <span class="opacity50p" data-i18n="STMemoryBooks_None" style="font-style: italic; font-size: smaller;">None</span>
               {{/if}}
           </td>
           <td style="padding: 8px; text-align:start;">
-            <span class="stmb-sp-inline-actions" style="display: inline-flex; gap: 5px;">
+            <span class="stmb-sp-inline-actions" style="display: inline-flex; gap: 3px;">
               {{#if special}}
-                <select class="text_pole stmb-sp-special-mode" aria-label="Memory Assistance mode" title="Memory Assistance mode" data-i18n="[title]STMemoryBooks_ClipReview_ModeLabel;[aria-label]STMemoryBooks_ClipReview_ModeLabel" style="width:auto; width: 46%;">
+                <select class="text_pole stmb-sp-special-mode" aria-label="Memory Assistance mode" title="Memory Assistance mode" data-i18n="[title]STMemoryBooks_ClipReview_ModeLabel;[aria-label]STMemoryBooks_ClipReview_ModeLabel" style="width: 46%;">
                   <option value="off" {{#if modeOff}}selected{{/if}} data-i18n="STMemoryBooks_ClipReview_ModeOff">Off</option>
                   <option value="update" {{#if modeUpdate}}selected{{/if}} data-i18n="STMemoryBooks_ClipReview_ModeUpdate">Update</option>
                   <option value="update_and_suggest" {{#if modeUpdateAndSuggest}}selected{{/if}} data-i18n="STMemoryBooks_ClipReview_ModeUpdateAndSuggest">Update and Suggest</option>

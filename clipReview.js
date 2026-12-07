@@ -547,7 +547,7 @@ function renderTopicSuggestionRows(topicSuggestions) {
         <div class="info_block marginTop5 stmb-clip-topic-row" data-topic-id="${escapeHtml(suggestion.id)}">
             <label class="checkbox_label"><input class="stmb-clip-topic-selected" type="checkbox" checked><span>${escapeHtml(tr('STMemoryBooks_ClipSuggestions_Include', 'Create this Topical Clip'))}</span></label>
             <label class="world_entry_form_control"><span>${escapeHtml(tr('STMemoryBooks_TopicalClip_Topic', 'Topic'))}</span><input class="text_pole stmb-clip-topic-name" type="text" value="${escapeHtml(suggestion.topic)}"></label>
-            <label class="world_entry_form_control"><span>${escapeHtml(tr('STMemoryBooks_TopicalClip_Keywords', 'Keywords'))}</span><input class="text_pole stmb-clip-topic-keywords" type="text" value="${escapeHtml((suggestion.keywords || []).join(', '))}"></label>
+            <label class="world_entry_form_control"><span>${escapeHtml(tr('STMemoryBooks_TopicalClip_Keywords', 'Keywords'))}</span><textarea class="text_pole stmb-keywords stmb-clip-topic-keywords" rows="3">${escapeHtml((suggestion.keywords || []).join(', '))}</textarea></label>
         </div>`).join('');
 }
 

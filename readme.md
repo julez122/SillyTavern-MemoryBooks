@@ -12,6 +12,7 @@ This is my personal fork of aikohanasakis [Memory Books](https://github.com/aiko
 - **Removal** Deleted outdated user guides, different language userguides, locales and copyright notices stamped at the start of each file. [⤷](https://github.com/julez122/SillyTavern-MemoryBooks/commit/e523277e9fc230dfda2ca47aa56038b17cda6309)
 - **Fix:** Prevented lorebook duplication, entries not saving, entries showing up only after a SillyTavern reload and empty lorebook being bound to chats. New names are trimmed after truncation and checked for same-label collisions. [⤷](https://github.com/julez122/SillyTavern-MemoryBooks/commit/6098f7ccc3eda5122a6fbff98ee304f57c46f834) , [⤷](https://github.com/julez122/SillyTavern-MemoryBooks/commit/5b3ea9fb1a194dae07c830aba9851410c6859b0e)
 - **Change:** Added save-as-copy option for compaction. Preserves original entries when saving compacted copies, with unique titles and inherited settings. [⤷](https://github.com/julez122/SillyTavern-MemoryBooks/commit/5ffff2415fec38b7a68f3324e4176bd19f2a2fd0)
+- **Change:** Turned keyword text `<input>`s into `<textarea>`s and gave them a specific class (`.stmb-keywords`) for better mobile accessibility.
 
 ---
 

@@ -476,7 +476,7 @@ p.stmb-help-drawer-copy {
 #stmb-summary-model,
 #stmb-summary-temp,
 #stmb-summary-title {
-  color: var(--SmartThemeQuoteColor);
+  color: var(--SmartThemeShadowColor);
   font-weight: bold;
 }
 
@@ -1128,6 +1128,17 @@ small.opacity50p {
   margin-bottom: 5px;
 }
 
+/* Shared layout for keyword fields across all Memory Books dialogs. */
+textarea.stmb-keywords {
+  width: 100%;
+  min-width: 0;
+  min-height: 65px;
+  box-sizing: border-box;
+  resize: vertical;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 /* Increase the height of various textareas on small screens */
 @media (max-width: 700px) {
   #stmb-pm-edit-prompt,
@@ -1153,7 +1164,7 @@ small.opacity50p {
     font-size: 12px;
   }
 
-  input#stmb-preview-keywords {
+  textarea.stmb-keywords {
     font-size: 12px;
   }
 
@@ -1161,5 +1172,12 @@ small.opacity50p {
     margin-bottom: 10px;
     font-size: 12px;
     min-height: 25px;
+  }
+}
+
+/* Hides the vertical and horizontal scrollbar for the side prompt table for touch devices */
+@media (max-width: 768px) and (hover: none) and (pointer: coarse) {
+  div#stmb-sp-list {
+    scrollbar-width: none;
   }
 }

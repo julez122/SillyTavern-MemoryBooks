@@ -4,7 +4,7 @@ import { Handlebars } from '../../../../lib.js';
  * Main settings template
  */
 export const settingsTemplate = Handlebars.compile(`
-    <h2 data-i18n="STMemoryBooks_Settings" style="font-size: 18px ;margin-bottom: 5px;">📕 Memory Books</h2>
+    <h2 data-i18n="STMemoryBooks_Settings" style="font-size: 18px ;margin-bottom: 10px;">📕 Memory Books</h2>
 
         <details class="stmb-help-drawer info-block hint" style="margin: auto; width: fit-content;
 border-radius: 5px; padding: 0;">
@@ -44,8 +44,8 @@ border-radius: 5px; padding: 0;">
             </div>
         </div>
         {{else}}
-        <div class="info-block warning">
-            <span data-i18n="STMemoryBooks_NoSceneMarkers">No scene markers set. Use the chevron buttons in chat messages to mark start (►) and end (◄) points.</span>
+        <div class="info-block warning" style="padding: 10px 5px;">
+            <span data-i18n="STMemoryBooks_NoSceneMarkers" style="font-size: 10px; display: block; opacity: var(--opacity-80);">No scene markers set. Use the chevron buttons in chat messages to mark start (►) and end (◄) points.</span>
         </div>
         {{/if}}
 
@@ -167,13 +167,13 @@ border-radius: 5px; padding: 0;">
         </div>
 
         <div id="stmb-profile-summary" class="padding10 marginBot10" style="font-size: 13px;">
-            <div class="marginBot5" data-i18n="STMemoryBooks_ProfileSettings">Profile Settings:</div>
+            <div class="marginBot5" data-i18n="STMemoryBooks_ProfileSettings" style="text-decoration: underline;text-underline-offset: 2px;letter-spacing: 0.5px;font-weight: 600; color: var(--SmartThemeUnderlineColor);">Profile Settings:</div>
             <div><span data-i18n="STMemoryBooks_Provider">Provider</span>: <span id="stmb-summary-api">{{selectedProfile.connection.api}}</span></div>
             <div><span data-i18n="STMemoryBooks_Model">Model</span>: <span id="stmb-summary-model">{{selectedProfile.connection.model}}</span></div>
             <div><span data-i18n="STMemoryBooks_Temperature">Temperature</span>: <span id="stmb-summary-temp">{{selectedProfile.connection.temperature}}</span></div>
             <div><span data-i18n="STMemoryBooks_TitleFormat">Title Format</span>: <span id="stmb-summary-title">{{selectedProfile.titleFormat}}</span></div>
             <details class="marginTop10">
-                <summary data-i18n="STMemoryBooks_ViewPrompt">View Prompt</summary>
+                <summary data-i18n="STMemoryBooks_ViewPrompt" style="font-size: 12px; font-style: italic;letter-spacing: 0.5px;">View Prompt</summary>
                 <div class="padding10 marginTop5 stmb-box">
                     <pre><code id="stmb-summary-prompt">{{selectedProfile.effectivePrompt}}</code></pre>
                 </div>
@@ -492,11 +492,11 @@ export const simpleConfirmationTemplate = Handlebars.compile(`
         <h5><span data-i18n="STMemoryBooks_UsingProfile">Using Profile</span>: <span class="success">{{profileName}}</span></h5>
 
         <div id="stmb-profile-summary" class="padding10 marginBot10">
-            <div class="marginBot5" data-i18n="STMemoryBooks_ProfileSettings">Profile Settings:</div>
+            <div class="marginBot5" data-i18n="STMemoryBooks_ProfileSettings" style="text-decoration: underline;text-underline-offset: 2px;letter-spacing: 0.5px;font-weight: 600; color: var(--SmartThemeUnderlineColor);">Profile Settings:</div>
             <div><span data-i18n="STMemoryBooks_Model">Model</span>: <span id="stmb-summary-model">{{profileModel}}</span></div>
             <div><span data-i18n="STMemoryBooks_Temperature">Temperature</span>: <span id="stmb-summary-temp">{{profileTemperature}}</span></div>
             <details class="marginTop10">
-                <summary data-i18n="STMemoryBooks_ViewPrompt">View Prompt</summary>
+                <summary data-i18n="STMemoryBooks_ViewPrompt" style="font-size: 12px; font-style: italic; letter-spacing: 0.5px;">View Prompt</summary>
                 <div class="padding10 marginTop5 stmb-box">
                     <pre><code id="stmb-summary-prompt">{{effectivePrompt}}</code></pre>
                 </div>
@@ -578,7 +578,7 @@ export const advancedOptionsTemplate = Handlebars.compile(`
         <h4 data-i18n="STMemoryBooks_APIOverride">API Override Settings:</h4>
 
         <div class="padding10 marginBot10" style="background-color: var(--SmartThemeBlurTintColor); border-radius: 5px; filter: brightness(1.2);">
-            <div class="marginBot5" data-i18n="STMemoryBooks_ProfileSettings">Profile Settings:</div>
+            <div class="marginBot5" data-i18n="STMemoryBooks_ProfileSettings" style="text-decoration: underline;text-underline-offset: 2px;letter-spacing: 0.5px;font-weight: 600; color: var(--SmartThemeUnderlineColor);">Profile Settings:</div>
             <div class="fontsize90p"><span data-i18n="STMemoryBooks_Model">Model</span>: <span class="success" id="stmb-profile-model-display">{{profileModel}}</span></div>
             <div class="fontsize90p"><span data-i18n="STMemoryBooks_Temperature">Temperature</span>: <span class="success" id="stmb-profile-temp-display">{{profileTemperature}}</span></div>
         </div>
@@ -643,7 +643,7 @@ export const memoryPreviewTemplate = Handlebars.compile(`
         <label for="stmb-preview-keywords">
             <h4 data-i18n="STMemoryBooks_Keywords">Keywords:</h4>
             <small class="opacity50p" data-i18n="STMemoryBooks_KeywordsDesc">Separate keywords with commas</small>
-            <input type="text" id="stmb-preview-keywords" class="text_pole" value="{{#if keywordsText}}{{keywordsText}}{{else}}{{/if}}" data-i18n="[placeholder]STMemoryBooks_KeywordsPlaceholder" placeholder="keyword1, keyword2, keyword3">
+            <textarea id="stmb-preview-keywords" class="text_pole stmb-keywords" data-i18n="[placeholder]STMemoryBooks_KeywordsPlaceholder" placeholder="keyword1, keyword2, keyword3" rows="3">{{#if keywordsText}}{{keywordsText}}{{else}}{{/if}}</textarea>
         </label>
     </div>
 
@@ -709,7 +709,7 @@ export const consolidationPreviewTemplate = Handlebars.compile(`
             <label>
                 <h4 data-i18n="STMemoryBooks_Keywords">Keywords:</h4>
                 <small class="opacity50p" data-i18n="STMemoryBooks_KeywordsDesc">Separate keywords with commas</small>
-                <input type="text" class="text_pole stmb-consolidation-preview-keywords" value="{{keywordsText}}" data-i18n="[placeholder]STMemoryBooks_KeywordsPlaceholder" placeholder="keyword1, keyword2, keyword3">
+                <textarea class="text_pole stmb-keywords stmb-consolidation-preview-keywords" data-i18n="[placeholder]STMemoryBooks_KeywordsPlaceholder" placeholder="keyword1, keyword2, keyword3" rows="3">{{keywordsText}}</textarea>
             </label>
 
             <details class="marginTop10">
